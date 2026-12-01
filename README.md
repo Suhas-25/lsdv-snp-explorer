@@ -22,33 +22,37 @@ Dharini's own district boundaries.
 |---|---|
 | **Effect dropdown** | All effects, Missense, Synonymous, Frameshift, In-frame indel, Stop gained/lost, Non-coding — each with its mutation count |
 | **Gene dropdown** | Genes that have mutations of the chosen effect, in genome order, with counts (e.g. `LSDV047 (1)`); "All genes" = no gene filter |
-| **Mutation dropdown** | Only mutations of the chosen effect and gene, most common first (e.g. `41403 GA→G · LSDV047 · 4/5`) |
+| **Mutation dropdown** | Mutations of the chosen effect and gene in two sections: **"Varies between samples"** (most common first, e.g. `41403 GA→G · LSDV047 · 4/5`) and **"Found in all samples"** (e.g. `2475 C→A · LSDV005 · 5/5`). The default is always a varying mutation |
 | **All [selection]** | First option in the mutation list (e.g. "All Frameshift mutations in LSDV047"): the map shows, per district, how many of those mutations its samples carry |
-| **Core mutations not listed** | Mutations present in every sample are left out of all dropdowns and counts (they would light up every district); the header shows how many. They remain in `mutation_info.csv` and the matrix |
-| **India map** | Dharini district shapes; carrier districts shaded, one dot per sample (filled = carries the mutation, hollow = absent) |
-| **District panel** (right of the map) | Districts grouped by state (collapsible), carriers first, with `carrier samples / samples` (and mutation count in "All" mode). Hover highlights the district on the map, click zooms to it. Scrolls, and shows a search box from 12 districts, so it scales as samples from more districts and states are added. On narrow screens it moves below the map |
+| **All mutations listed** | All 273 mutations can be selected; counts in the dropdowns are true totals (e.g. Missense 56, All effects 273). Mutations found in every sample are kept, but placed last, so the first view still shows a mutation with a geographic pattern |
+| **India map** | Dharini district shapes; only samples **carrying the selection** get a dot, and their districts are shaded. Samples without it are not drawn (hovering a state still shows how many samples were sequenced there) |
+| **District panel** (right of the map) | Only districts with samples carrying the selection, grouped by state (collapsible), most samples first, with the number of samples (and mutation count in "All" mode). Hover highlights the district on the map, click zooms to it. Scrolls, and shows a search box from 12 districts, so it scales as samples from more districts and states are added. On narrow screens it moves below the map |
 | **Colours** | One colour per state (Maharashtra blue, Odisha orange). Per-district shades were dropped because they become indistinguishable with many districts; district names are in the map labels and the panel |
 | **Sample tooltip** | Lab name, GenBank ID, village, district, date, presence or count, total/private mutations, effect breakdown |
-| **Mutation cards** | Position, change, gene, protein change, effect, impact, carriers (n of N, %) |
+| **Mutation cards** | Position, change, gene, protein change, effect, impact, samples (n of N, %) |
 | **Summary cards** | Samples carrying the selection, split by Maharashtra / Odisha (click to filter) |
-| **Timeline** | Real collection dates with play / pause / reset; the map zooms to each date's districts |
+| **Timeline** | Real collection dates with play / pause / reset; the map zooms to each date's districts. The axis runs from the first to the last collection date (labelled at both ends), so no empty months are shown |
 
 **Selection flow: Effect → Gene → Mutation**
 
 ```
 Effect ▼            Gene ▼                Mutation ▼
-Frameshift (72)  →  All genes (45)     →  All Frameshift mutations (72)
-                    LSDV047 (1)           41403 GA→G · LSDV047 · 4/5
+Frameshift (81)  →  All genes (47)     →  All Frameshift mutations (81)
+                    LSDV047 (3)           ── Varies between samples ──
+                                          41403 GA→G · LSDV047 · 4/5
+                                          ── Found in all samples ──
+                                          10275 CT→C · LSDV015 · 5/5
 ```
-- Changing the effect resets the gene to "All genes" and selects the most common mutation.
+- Changing the effect resets the gene to "All genes" and selects the most common mutation that varies between samples.
 - Choosing a gene opens "All … in <gene>" (per-sample counts on the map); pick one mutation from the list to see it alone.
 - "All effects" + a gene = every mutation in that gene, whatever its effect (a gene-centred view).
 - Why a gene filter: to answer questions like "which samples have any change in gene X?" and to find mutations of a gene
   without scrolling the whole list. Gene names come from snpEff (`ANN` Gene_Name); non-coding mutations carry the nearest gene's name.
 
 **Mutation classes**
-- **core** – in every sample (lineage differences from the reference); not listed in the dashboard.
-  "Core" depends on the sample set: with more samples many of today's core mutations become shared and will appear
+- **core** – in every sample (differences of all these isolates from the reference). Shown in the dashboard
+  under "Found in all samples"; selecting one marks every sampled district. "Core" depends on the sample set:
+  with more samples, a mutation missing from even one sample moves to "Varies between samples"
 - **shared** – in some samples (the informative ones)
 - **singleton** – in one sample only (new mutation or possible artefact)
 
@@ -127,10 +131,10 @@ Synonymous 83, Frameshift 81, Missense 56, Non-coding 40, In-frame indel 12, Sto
 | Path | Role |
 |---|---|
 | `src/lib/snp-data.ts` | Loads `explorer_data.json`; `mutationsFor(effect, includeCore, gene)`, `genesFor(effect, includeCore)`, `effectCounts(...)`, `samplesWithSnp(...)`, district colours |
-| `src/components/DistrictPanel.tsx` | District list beside the map: state groups, carrier counts, search, hover/click to highlight and zoom |
+| `src/components/DistrictPanel.tsx` | District list beside the map: districts with samples carrying the selection, state groups, counts, search, hover/click to highlight and zoom |
 | `src/components/IndiaMap.tsx` | Map: state outlines, LGD district shapes, sample dots, labels (with counts in "All" mode), tooltips, playback zoom |
 | `src/components/Timeline.tsx` | Collection timeline with playback |
-| `src/lib/collection-timeline.ts` | Date grouping, filtering and playback frames (shared by timeline, map and tests) |
+| `src/lib/collection-timeline.ts` | Date grouping, filtering, axis range (first → last date) and playback frames (shared by timeline, map and tests) |
 | `src/routes/index.tsx` | Dashboard page: Effect → Gene → Mutation selection, cards, map, timeline |
 | `src/lib/*.test.ts` | Vitest tests for timeline playback and effect/gene/mutation selection |
 

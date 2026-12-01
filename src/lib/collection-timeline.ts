@@ -14,14 +14,19 @@ export function collectionEvents<T extends Pick<Sample, "date">>(samples: T[]) {
   return [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
 
+const DAY_MS = 86_400_000;
+
+// The axis runs from the first to the last collection date, with a small margin (3% of the span,
+// at least one day) so the end markers are not cut off. Month lines are drawn only where a month
+// starts inside that range, so no empty months are shown before or after the samples.
 export function collectionTimeScale(dates: string[]) {
   const times = dates.map((date) => Date.parse(`${date}T00:00:00Z`));
-  const first = new Date(Math.min(...times));
-  const last = new Date(Math.max(...times));
-  const start = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1);
-  const end = Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 2, 1);
+  const lo = Math.min(...times), hi = Math.max(...times);
+  const pad = Math.max(DAY_MS, (hi - lo) * 0.03);
+  const start = lo - pad, end = hi + pad;
   const months: string[] = [];
-  for (let month = new Date(start); month.getTime() < end; month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1))) {
+  const from = new Date(start);
+  for (let month = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + 1, 1)); month.getTime() < end; month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1))) {
     months.push(month.toISOString().slice(0, 10));
   }
   const positionTime = (time: number) => (time - start) / (end - start) * 100;

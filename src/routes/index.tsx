@@ -24,9 +24,10 @@ export const Route = createFileRoute("/")({
 });
 
 const DEFAULT_GROUP = effectGroups.includes("Missense") ? "Missense" : effectGroups[0] ?? "";
-// Core mutations (in every sample) are never offered: they would light up every district.
-// They stay in mutation_info.csv and the matrix.
-const coreCount = snps.filter((s) => s.cls === "core").length;
+// All mutations are offered. Those found in every sample are listed in their own section after
+// the ones that vary between samples, and are never picked by default (they light up every district).
+type Option = ReturnType<typeof mutationsFor>[number];
+const firstKey = (list: Option[]) => (list.find((m) => m.cls !== "core") ?? list[0])?.key ?? ALL_MUTATIONS;
 
 function Panel({ icon: Icon, title, children, className = "", dense = false }: { icon: typeof Dna; title: string; children: React.ReactNode; className?: string; dense?: boolean }) {
   return (
@@ -43,15 +44,15 @@ function Panel({ icon: Icon, title, children, className = "", dense = false }: {
 function Index() {
   const [hover, setHover] = useState<string | null>(null);
 
-  // Effect → Gene → Mutation selection (non-core mutations only).
+  // Effect → Gene → Mutation selection.
   const [group, setGroup] = useState(DEFAULT_GROUP);
   const [gene, setGene] = useState(ALL_GENES);
-  const genes = useMemo(() => genesFor(group, false), [group]);
-  const options = useMemo(() => mutationsFor(group, false, gene), [group, gene]);
-  const [key, setKey] = useState(() => mutationsFor(DEFAULT_GROUP, false)[0]?.key ?? ALL_MUTATIONS);
+  const genes = useMemo(() => genesFor(group, true), [group]);
+  const options = useMemo(() => mutationsFor(group, true, gene), [group, gene]);
+  const [key, setKey] = useState(() => firstKey(mutationsFor(DEFAULT_GROUP, true)));
   const allMode = key === ALL_MUTATIONS;
   const snp = allMode ? null : snps.find((s) => s.key === key) ?? null;
-  const counts = useMemo(() => (allMode ? effectCounts(group, false, gene) : null), [allMode, group, gene]);
+  const counts = useMemo(() => (allMode ? effectCounts(group, true, gene) : null), [allMode, group, gene]);
   const effectName = group === ALL_EFFECTS ? "All effects" : group;
   const geneName = gene === ALL_GENES ? "" : gene;
   const scope = `${group === ALL_EFFECTS ? "" : `${group} `}mutations${geneName ? ` in ${geneName}` : ""}`;  // e.g. "Frameshift mutations in LSDV047"
@@ -110,8 +111,8 @@ function Index() {
   const toggle = (f: "Maharashtra" | "Odisha") => { resetTimeline(); setFilter((c) => (c === f ? "all" : f)); };
 
   // Changing the effect resets the gene; changing the effect or gene jumps to the first mutation of the new list.
-  const chooseGroup = (g: string) => { resetTimeline(); setGroup(g); setGene(ALL_GENES); setKey(mutationsFor(g, false)[0]?.key ?? ALL_MUTATIONS); };
-  const chooseGene = (g: string) => { resetTimeline(); setGene(g); setKey(g === ALL_GENES ? mutationsFor(group, false)[0]?.key ?? ALL_MUTATIONS : ALL_MUTATIONS); };
+  const chooseGroup = (g: string) => { resetTimeline(); setGroup(g); setGene(ALL_GENES); setKey(firstKey(mutationsFor(g, true))); };
+  const chooseGene = (g: string) => { resetTimeline(); setGene(g); setKey(g === ALL_GENES ? firstKey(mutationsFor(group, true)) : ALL_MUTATIONS); };
 
   const cards: [string, string | number][] = allMode
     ? [
@@ -123,7 +124,7 @@ function Index() {
       ? [
           ["Position", snp.position], ["Change", `${snp.ref}→${snp.alt}`], ["Gene", snp.gene || "—"], ["Protein", snp.protein || "—"],
           ["Effect", snp.effect.replaceAll("_variant", "").replaceAll("_", " ").replaceAll("&", " + ")], ["Impact", snp.impact || "—"],
-          ["Carriers", `${snp.count} of ${samples.length} (${Math.round(snp.freq * 100)}%)`],
+          ["Samples", `${snp.count} of ${samples.length} (${Math.round(snp.freq * 100)}%)`],
         ]
       : [];
 
@@ -134,13 +135,13 @@ function Index() {
           <div className="flex-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">LSDV Genomic Surveillance · Level 2</p>
             <h1 className="font-display text-xl font-bold md:text-2xl">Mutation Distribution</h1>
-            <p className="font-mono text-[11px] opacity-75">Reference {reference} · {samples.length} NCL-BAIF isolates (Dharini snippy-fasta) · {snps.length} mutations ({coreCount} core, in every sample, not listed) · {new Set(samples.map((s) => s.state)).size} states</p>
+            <p className="font-mono text-[11px] opacity-75">Reference {reference} · {samples.length} NCL-BAIF isolates (Dharini snippy-fasta) · {snps.length} mutations · {new Set(samples.map((s) => s.state)).size} states</p>
           </div>
           <label className="flex min-w-[170px] flex-col gap-0.5">
             <span className="text-[11px] font-medium uppercase tracking-wider opacity-80">Effect</span>
             <select value={group} onChange={(e) => chooseGroup(e.target.value)} className="snp-select">
-              <option value={ALL_EFFECTS}>All effects ({mutationsFor(ALL_EFFECTS, false).length})</option>
-              {effectGroups.map((g) => <option key={g} value={g}>{g} ({mutationsFor(g, false).length})</option>)}
+              <option value={ALL_EFFECTS}>All effects ({mutationsFor(ALL_EFFECTS, true).length})</option>
+              {effectGroups.map((g) => <option key={g} value={g}>{g} ({mutationsFor(g, true).length})</option>)}
             </select>
           </label>
           <label className="flex min-w-[150px] flex-col gap-0.5">
@@ -154,7 +155,13 @@ function Index() {
             <span className="text-[11px] font-medium uppercase tracking-wider opacity-80">Mutation</span>
             <select value={key} onChange={(e) => { resetTimeline(); setKey(e.target.value); }} className="snp-select">
               <option value={ALL_MUTATIONS}>All {scope} ({options.length})</option>
-              {options.map((s) => <option key={s.key} value={s.key}>{s.label} · {s.count}/{samples.length}</option>)}
+              {([["Varies between samples", options.filter((s) => s.cls !== "core")], ["Found in all samples", options.filter((s) => s.cls === "core")]] as const)
+                .filter(([, list]) => list.length)
+                .map(([title, list]) => (
+                  <optgroup key={title} label={`${title} (${list.length})`}>
+                    {list.map((s) => <option key={s.key} value={s.key}>{s.label} · {s.count}/{samples.length}</option>)}
+                  </optgroup>
+                ))}
             </select>
           </label>
         </div>
@@ -175,7 +182,7 @@ function Index() {
                     <div key={k} className="tile-pop min-w-0 rounded-lg bg-muted px-3 py-2"><dt className="text-[11px] uppercase text-muted-foreground">{k}</dt><dd className="truncate text-lg font-semibold text-foreground" title={String(v)}>{v}</dd></div>
                   ))}
                 </dl>
-              ) : <p className="text-sm text-muted-foreground">No {countLabel} outside the core. Pick another effect or gene.</p>}
+              ) : <p className="text-sm text-muted-foreground">No {countLabel}. Pick another effect or gene.</p>}
             </Panel>
           <Panel icon={MapPinned} title="Geographic distribution" dense>
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_250px]">
@@ -195,7 +202,7 @@ function Index() {
           </Panel>
         </div>
 
-        <p className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-3.5 w-3.5" /> Samples are plotted at district centroids, matched by LGD code. Core mutations (present in every sample) are not listed; they are in mutation_info.csv. State and national boundaries: DataMeet (official Survey of India outline); district boundaries: Dharini (LGD). Reference genome: {reference}</p>
+        <p className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-3.5 w-3.5" /> Samples are plotted at district centroids, matched by LGD code. Only samples carrying the selection are shown. Mutations found in all samples are listed last in the mutation menu. State and national boundaries: DataMeet (official Survey of India outline); district boundaries: Dharini (LGD). Reference genome: {reference}</p>
       </main>
     </div>
   );

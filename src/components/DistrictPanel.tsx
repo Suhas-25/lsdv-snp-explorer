@@ -8,9 +8,9 @@ type StateGroup = { state: string; rows: Row[]; samples: number; carriers: numbe
 // Show a search box once the list gets long.
 const SEARCH_FROM = 12;
 
-// Side panel next to the map: districts grouped by state (collapsible), carriers first,
-// with "carrier samples / samples" per district. Grows downward and scrolls, so it stays
-// readable as more districts and states are added. Click a district to zoom the map to it.
+// Side panel next to the map: districts that have samples carrying the selection, grouped by
+// state (collapsible), most samples first. Grows downward and scrolls, so it stays readable as
+// more districts and states are added. Click a district to zoom the map to it.
 export function DistrictPanel({ all, carriers, counts, active, focus, selected, onSelect, onHover, className = "" }: {
   all: Sample[]; carriers: Set<string>; counts: Map<string, number> | null; active: boolean;
   focus: string | null; selected: string | null;
@@ -21,12 +21,12 @@ export function DistrictPanel({ all, carriers, counts, active, focus, selected, 
 
   const groups = useMemo<StateGroup[]>(() => {
     const byState = new Map<string, Map<string, Row>>();
-    for (const s of all) {
+    for (const s of all.filter((x) => active && carriers.has(x.id))) {
       const rows = byState.get(s.state) ?? new Map<string, Row>();
       byState.set(s.state, rows);
       const r = rows.get(s.districtLgd) ?? { lgd: s.districtLgd, name: s.district, state: s.state, samples: 0, carriers: 0, mutations: 0 };
       r.samples += 1;
-      if (active && carriers.has(s.id)) r.carriers += 1;
+      r.carriers += 1;
       r.mutations += counts?.get(s.id) ?? 0;
       rows.set(s.districtLgd, r);
     }
@@ -49,7 +49,7 @@ export function DistrictPanel({ all, carriers, counts, active, focus, selected, 
       <div className="border-b border-border/70 px-3 py-2">
         <p className="font-display text-sm font-semibold text-foreground">Districts</p>
         <p className="text-[11px] text-muted-foreground">
-          carrier samples / samples{counts ? " · n = mutations" : ""} · click to zoom
+          samples with the {counts ? "selection · n = mutations" : "mutation"} · click to zoom
         </p>
         {total >= SEARCH_FROM && (
           <label className="mt-2 flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1">
@@ -73,23 +73,21 @@ export function DistrictPanel({ all, carriers, counts, active, focus, selected, 
                 {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: districtTone(g.state) }} />
                 <span className="flex-1 truncate">{g.state}</span>
-                <span className="font-mono text-xs text-muted-foreground">{g.carriers}/{g.samples}</span>
+                <span className="font-mono text-xs text-muted-foreground">{g.carriers}</span>
               </button>
               {open && (
                 <ul className="ml-4">
                   {rows.map((r) => {
-                    const has = r.carriers > 0;
                     const isSel = selected === r.lgd;
                     return (
                       <li key={r.lgd}>
                         <button type="button" onClick={() => onSelect(isSel ? null : r.lgd)}
                           onMouseEnter={() => onHover(r.lgd)} onMouseLeave={() => onHover(null)} aria-pressed={isSel}
-                          className={`flex w-full items-center gap-1.5 rounded-md px-1.5 py-0.5 text-left text-xs hover:bg-muted ${isSel ? "bg-primary/10 font-semibold" : ""} ${has ? "text-foreground" : "text-muted-foreground"}`}>
-                          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${has ? "" : "border border-foreground/50 bg-background"}`}
-                            style={has ? { background: districtTone(r.state) } : undefined} />
+                          className={`flex w-full items-center gap-1.5 rounded-md px-1.5 py-0.5 text-left text-xs hover:bg-muted ${isSel ? "bg-primary/10 font-semibold" : ""} text-foreground`}>
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: districtTone(r.state) }} />
                           <span className="flex-1 truncate" title={r.name}>{r.name}</span>
                           <span className="font-mono">
-                            {r.carriers}/{r.samples}
+                            {r.carriers}
                             {counts && <span className="text-primary"> · {r.mutations}</span>}
                           </span>
                         </button>
@@ -101,15 +99,12 @@ export function DistrictPanel({ all, carriers, counts, active, focus, selected, 
             </div>
           );
         })}
+        {!groups.length && <p className="px-2 py-3 text-xs text-muted-foreground">No sample carries this selection.</p>}
         {q && groups.every((g) => !g.rows.some((r) => r.name.toLowerCase().includes(q))) && (
           <p className="px-2 py-3 text-xs text-muted-foreground">No district matches “{query}”.</p>
         )}
       </div>
 
-      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border/70 px-3 py-1.5 text-[11px] text-muted-foreground">
-        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-foreground/60" />{counts ? "has ≥1 mutation" : "carries mutation"}</span>
-        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full border border-foreground/50 bg-background" />{counts ? "none" : "absent"}</span>
-      </div>
     </aside>
   );
 }

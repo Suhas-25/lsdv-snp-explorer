@@ -32,7 +32,9 @@ export function Timeline({ hits, selectedDate, cursorTime, playing, complete, on
       <div className="overflow-x-auto pt-4">
         <div className="mx-6 min-w-[680px]">
         <div className="relative h-11" role="img" aria-label="Collection timeline with samples positioned by collection date">
-          {scale.months.map((date) => <div key={date} className="pointer-events-none absolute top-0 h-6 border-l border-dashed border-border" style={{ left: `${scale.position(date)}%` }}>
+          <span className="pointer-events-none absolute top-7 whitespace-nowrap font-mono text-[10px] text-muted-foreground" style={{ left: `${scale.position(first)}%` }}>{label(first)}</span>
+          {last !== first && <span className="pointer-events-none absolute top-7 -translate-x-full whitespace-nowrap font-mono text-[10px] text-muted-foreground" style={{ left: `${scale.position(last)}%` }}>{label(last)}</span>}
+          {scale.months.filter((date) => scale.position(date) > 12 && scale.position(date) < 88).map((date) => <div key={date} className="pointer-events-none absolute top-0 h-6 border-l border-dashed border-border" style={{ left: `${scale.position(date)}%` }}>
             <span className="absolute top-7 left-0 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-muted-foreground">{monthLabel(date)}</span>
           </div>)}
           <div className="absolute inset-x-0 top-6 h-px bg-border" />

@@ -80,7 +80,8 @@ export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onH
   const [tip, setTip] = useState<Tip | null>(null);
   const [hoverState, setHoverState] = useState<string | null>(null);
   const groups: Record<string, Sample[]> = {};
-  all.forEach((s) => (groups[s.districtLgd] ??= []).push(s));  // keyed by district LGD code
+  // Only samples carrying the selection get a dot; the state tooltip still counts all sequenced samples.
+  (active ? all.filter((s) => carriers.has(s.id)) : all).forEach((s) => (groups[s.districtLgd] ??= []).push(s));  // keyed by district LGD code
   const cam = cameraFor(zoomTo);
 
   const ordered = [...fc.features].sort((a, b) =>
@@ -164,7 +165,7 @@ export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onH
                           setTip({ x: e.clientX - rr.left, y: e.clientY - rr.top, title: s.sampleId,
                             lines: [
                               `${s.id} · ${s.location}`, `${s.district}, ${s.state} · ${s.date || "date unknown"}`,
-                              counts ? `${counts.get(s.id) ?? 0} ${countLabel}` : has ? "Mutation present" : "Mutation absent",
+                              counts ? `${counts.get(s.id) ?? 0} ${countLabel}` : "Carries this mutation",
                               `${s.totalMutations} mutations (${s.privateMutations} private)`,
                               Object.entries(s.effects).filter(([, n]) => n > 0).map(([g, n]) => `${EFFECT_ABBR[g] ?? g} ${n}`).join(" · "),
                             ] });

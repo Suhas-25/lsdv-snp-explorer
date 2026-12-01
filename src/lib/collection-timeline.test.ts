@@ -42,8 +42,17 @@ describe("Linked collection-date filtering", () => {
     const longGap = scale.position("2023-08-12") - scale.position("2022-12-21");
     const shortGap = scale.position("2023-08-22") - scale.position("2023-08-12");
     expect(longGap / shortGap).toBeCloseTo(23.4);
-    expect(scale.months[0]).toBe("2022-12-01");
+    expect(scale.months[0]).toBe("2023-01-01");
     expect(scale.months).toContain("2023-08-01");
+    expect(scale.months).not.toContain("2023-09-01");
+  });
+  it("runs the axis from the first to the last collection date, with no empty months at the ends", () => {
+    const scale = collectionTimeScale(["2023-08-12", "2023-08-16", "2023-08-22"]);
+    expect(scale.position("2023-08-12")).toBeGreaterThan(0);
+    expect(scale.position("2023-08-12")).toBeLessThan(10);
+    expect(scale.position("2023-08-22")).toBeGreaterThan(90);
+    expect(scale.position("2023-08-22")).toBeLessThan(100);
+    expect(scale.months).toEqual([]);
   });
   it("uses the four actual collection dates in chronological order", () => {
     expect(collectionEvents(hits).map(([date, group]) => [date, group.length])).toEqual([

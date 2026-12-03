@@ -62,8 +62,9 @@ Insertion (15)     …                Upstream gene (40)  …                   
 
 ## Where the data comes from
 
-The data files in `src/data/` are **generated** by Python scripts in the separate working folder
-`LSDV_Project/spatial/lvl_2_explore/` (pandas + openpyxl, no bioinformatics tools needed):
+The data files in `src/data/` are **generated** by the Python scripts in this repo's
+[`lvl_2_explore/`](lvl_2_explore/) folder (pandas + openpyxl, no bioinformatics tools needed).
+Only the scripts are in git; the input data (`data/`) and outputs (`output/`) stay local:
 
 ```
 Dharini snippy-fasta run per sample ──► <GenBankID>_annotated.vcf
@@ -128,7 +129,8 @@ Conservative inframe deletion 3, Conservative/Disruptive inframe insertion 2 eac
    python scripts/build_explorer_json.py
    python scripts/build_map_districts.py      # only if a new state is added
    ```
-4. Copy `output/explorer_data.json` (and `output/districts.json` if rebuilt) into `src/data/`.
+4. Copy `output/explorer_data.json` (and `output/districts.json` if rebuilt) into `src/data/`
+   (from `lvl_2_explore/`: `cp output/explorer_data.json ../src/data/`).
 5. `npm test` — some tests check specific samples and will need updating for new data.
 
 ---

@@ -1,0 +1,6 @@
+# Only the scripts, README and requirements are kept in git.
+# Input data (VCFs, metadata sheets, map files), generated outputs and notes stay local.
+data/
+output/
+docs/
+__pycache__/

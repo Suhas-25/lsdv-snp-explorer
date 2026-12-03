@@ -185,23 +185,6 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-4 px-6 py-6">
-        {/* Samples carrying the selection: one slim full-width bar, so it lines up with the panels below. */}
-        <button type="button" onClick={() => toggle(null)} title="Show all samples"
-          className={`panel panel-hover stat-pop relative flex w-full flex-wrap items-center gap-x-5 gap-y-1 overflow-hidden !py-3 text-left`}>
-          <span className="absolute inset-y-0 left-0 w-1 bg-primary" />
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{allMode ? `Samples with ${scope}` : "Samples with mutation"}</p>
-            <p className="font-display leading-tight text-foreground">
-              <span className="text-2xl font-bold">{hits.length}</span>
-              <span className="text-sm text-muted-foreground"> of {samples.length} sequenced</span>
-            </p>
-          </div>
-          <div className="h-2 min-w-[120px] flex-1 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${samples.length ? (hits.length / samples.length) * 100 : 0}%` }} />
-          </div>
-          <span className="font-mono text-sm font-semibold text-foreground">{samples.length ? Math.round((hits.length / samples.length) * 100) : 0}%</span>
-        </button>
-
         <div className="min-w-0 space-y-4">
             <Panel icon={Dna} title={allMode ? `All ${scope}` : "Selected mutation"}>
               {cards.length ? (

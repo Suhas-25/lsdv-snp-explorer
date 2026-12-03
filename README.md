@@ -70,7 +70,8 @@ Dharini snippy-fasta run per sample ──► <GenBankID>_annotated.vcf
 NCBI_41Samples_NCL_with_LGD.xlsx  ─┐
 NCBI_41Samples_metadata.xlsx      ─┴─► build_metadata.py      ─► data/processed/metadata.csv
 annotated VCFs + metadata.csv       ─► build_matrix.py        ─► output/mutation_matrix.csv, mutation_info.csv,
-                                                                  sample_info.csv, sample_effect_summary.csv
+                                                                  sample_info.csv, sample_type_summary.csv,
+                                                                  sample_effect_summary.csv
 matrix outputs                      ─► build_explorer_json.py ─► output/explorer_data.json   → src/data/
 Dharini boundaries/<stateLGD>.json  ─► build_map_districts.py ─► output/districts.json       → src/data/
 ```
@@ -93,7 +94,8 @@ Dharini boundaries/<stateLGD>.json  ─► build_map_districts.py ─► output/
 |---|---|---|---|
 | `mutation_matrix.csv` | sample | `genbank_id`, then one column per mutation (`POS:REF>ALT`) with `1` = present, `0` = not found | The core result: **samples × mutations**. Input for the dashboard and for later population methods (Fisher's test, FST, PCA/clustering, Random Forest, LASSO, Isolation Forest). |
 | `mutation_info.csv` | mutation | `key, chrom, pos, ref, alt, type, effect, impact, gene, hgvs_c, protein, count, freq, class, carriers` | Describes each matrix column: what the change does (snpEff effect, impact, gene, protein), how common it is (count, freq), its class (core / shared / singleton) and who carries it. Drives the Variant type, Impact, Effect, Gene and Mutation dropdowns and the mutation cards. `effect` keeps snpEff's full value; combined effects are joined by `&`. |
-| `sample_info.csv` | sample | metadata (`sample_id, state, district, LGD codes, location, sample_type, host, collection_date`) + `total_mutations, snps, indels, complex, private_mutations` | Describes each matrix row: where and when it was collected, and a per-sample summary. Places samples on the map/timeline; private (singleton) counts flag unusual samples (e.g. PP488403). |
+| `sample_info.csv` | sample | metadata (`sample_id, state, district, LGD codes, location, sample_type, host, collection_date`) + `total_mutations, private_mutations` | Describes each matrix row: where and when it was collected, and a per-sample summary. Places samples on the map/timeline; private (singleton) counts flag unusual samples (e.g. PP488403). |
+| `sample_type_summary.csv` | sample | `genbank_id` + one column per variant type found in the data (`snp, del, ins, complex`, …), most common first | How many mutations of each type every sample has. A new type becomes a new column automatically. Each mutation has one type, so a row adds up to `total_mutations`. (Replaces the old fixed `snps, indels, complex` columns of `sample_info.csv`.) |
 | `sample_effect_summary.csv` | sample | `genbank_id` + one column per snpEff effect found in the data (`synonymous_variant, frameshift_variant, missense_variant, …`), most common first | How many mutations of each effect every sample has. A new effect becomes a new column automatically. A combined-effect mutation counts under each part, so a row can add up to slightly more than `total_mutations`. Used for the effect breakdown in the map tooltip and quick comparisons between samples. |
 | `explorer_data.json` | — | `meta`, `samples`, `mutations` (with carrier lists) | The above packed into one file for the website (the matrix is stored compactly as each mutation's carrier list). This is the **data contract** for the Dharini UI/API. |
 | `districts.json` | district | GeoJSON with `state, state_lgd, district, district_lgd` | District shapes for the map, from Dharini's LGD boundary files, simplified so the browser loads them quickly. |

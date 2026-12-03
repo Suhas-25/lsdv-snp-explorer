@@ -31,9 +31,9 @@ merged from `dharini-matrix`).
 | **India map** | Dharini district shapes; only samples **carrying the selection** get a dot, and their districts are shaded. Samples without it are not drawn (hovering a state still shows how many samples were sequenced there) |
 | **District panel** (right of the map) | Only districts with samples carrying the selection, grouped by state (collapsible), most samples first, with the number of samples (and mutation count in "All" mode). Hover highlights the district on the map, click zooms to it. Scrolls, and shows a search box from 12 districts, so it scales as samples from more districts and states are added. On narrow screens it moves below the map |
 | **Colours** | One colour per state (Maharashtra blue, Odisha orange). Per-district shades were dropped because they become indistinguishable with many districts; district names are in the map labels and the panel |
-| **Sample tooltip** | Lab name, GenBank ID, village, district, date, presence or count, total/private mutations, the sample's 4 most common effects |
+| **Sample tooltip** | Kept short: GenBank ID, place (village, district, state) and collection date |
 | **Mutation cards** | Position, change, gene, protein change, type, effect (all parts, e.g. "Frameshift + Stop gained"), impact, samples (n of N, %) |
-| **Summary cards** | Samples carrying the selection, split by Maharashtra / Odisha (click to filter) |
+| **State filter** | Click any state on the map that has samples to show only that state (map, district panel, timeline); "Show all states" clears it. No state names are hardcoded, so new states work automatically. (The old Maharashtra / Odisha summary cards were removed: they could not grow with more states, and the sample count is already in the mutation cards.) |
 | **Timeline** | Real collection dates with play / pause / reset; the map zooms to each date's districts. The axis runs from the first to the last collection date (labelled at both ends), so no empty months are shown |
 
 **Selection flow: Variant type · Impact · Effect · Gene → Mutation**

@@ -2,7 +2,7 @@ import { geoIdentity, geoPath } from "d3-geo";
 import { useState } from "react";
 import india from "@/data/india.json";
 import districtsGeo from "@/data/districts.json";
-import { districtTone, prettyEffect, type Sample } from "@/lib/snp-data";
+import { districtTone, type Sample } from "@/lib/snp-data";
 
 const W = 460, H = 500;
 const fc = india as unknown as GeoJSON.FeatureCollection;
@@ -65,14 +65,6 @@ function placeLabels<P extends { name: string; suffix: string; x: number; y: num
 type Tip = { x: number; y: number; title: string; lines: string[] };
 
 // Short names for the per-sample effect line in the tooltip.
-// Sample tooltip: the sample's most common effects (all effects are listed in the JSON).
-const TOP_EFFECTS = 4;
-function effectLine(effects: Record<string, number>) {
-  const list = Object.entries(effects).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]);
-  const shown = list.slice(0, TOP_EFFECTS).map(([e, n]) => `${prettyEffect(e)} ${n}`).join(" · ");
-  return list.length > TOP_EFFECTS ? `${shown} · +${list.length - TOP_EFFECTS} more` : shown;
-}
-
 export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onHover, highlight, focus, blink, zoomTo, onStateClick }: {
   active: boolean; all: Sample[]; carriers: Set<string>;
   counts: Map<string, number> | null; countLabel: string;   // "All <effect>" mode: mutations per sample
@@ -165,13 +157,9 @@ export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onH
                           const svg = e.currentTarget.ownerSVGElement;
                           if (!svg) return;
                           const rr = svg.getBoundingClientRect();
-                          setTip({ x: e.clientX - rr.left, y: e.clientY - rr.top, title: s.sampleId,
-                            lines: [
-                              `${s.id} · ${s.location}`, `${s.district}, ${s.state} · ${s.date || "date unknown"}`,
-                              counts ? `${counts.get(s.id) ?? 0} ${countLabel}` : "Carries this mutation",
-                              `${s.totalMutations} mutations (${s.privateMutations} private)`,
-                              effectLine(s.effects),
-                            ] });
+                          setTip({ x: e.clientX - rr.left, y: e.clientY - rr.top, title: s.id,
+                            // Kept short: GenBank ID, place and date only.
+                            lines: [[s.location, s.district, s.state].filter(Boolean).join(", "), s.date || "date unknown"] });
                         }}
                         onMouseLeave={() => onHover(null)} />
                     </g>

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Mutation Distribution | LSDV Genomic Surveillance" },
-      { name: "description", content: "Interactive map, table and timeline of LSDV samples carrying a selected mutation across Maharashtra and Odisha." },
+      { name: "description", content: "Interactive map and timeline of LSDV samples carrying a selected mutation across India." },
       { property: "og:title", content: "Mutation Distribution | LSDV" },
       { property: "og:description", content: "Explore where Lumpy Skin Disease Virus mutations are circulating in India." },
       { property: "og:type", content: "website" },
@@ -80,10 +80,9 @@ function Index() {
 
   const [elapsed, setElapsed] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
-  const mh = hits.filter((h) => h.state === "Maharashtra").length;
-  const od = hits.filter((h) => h.state === "Odisha").length;
-  const [filter, setFilter] = useState<"all" | "Maharashtra" | "Odisha">("all");
-  const stateHits = filter === "all" ? hits : hits.filter((h) => h.state === filter);
+  // State filter: click a state on the map (any state with samples) to show only that state.
+  const [filter, setFilter] = useState<string | null>(null);
+  const stateHits = filter ? hits.filter((h) => h.state === filter) : hits;
   const dates = collectionEvents(stateHits.filter((h) => h.date)).map(([date]) => date);
   const frame = elapsed === null ? null : collectionPlayback(dates, elapsed);
   const selectedDate = frame?.date ?? null;
@@ -123,7 +122,8 @@ function Index() {
     if (index < 0) return;
     setPlaying(false); setElapsed(index * (DATE_HOLD_MS + DATE_TRAVEL_MS)); setHover(null);
   };
-  const toggle = (f: "Maharashtra" | "Odisha") => { resetTimeline(); setFilter((c) => (c === f ? "all" : f)); };
+  const sampledStates = new Set(samples.map((s) => s.state));
+  const toggle = (state: string | null) => { resetTimeline(); setFilter((c) => (state === null || c === state ? null : state)); };
 
   // Changing a filter resets any other filter left with no mutations, then jumps to the most common
   // varying mutation of the new list (or to "All" when a single gene is chosen: a gene-centred view).
@@ -155,7 +155,7 @@ function Index() {
       <header className="hero-band">
         <div className="mx-auto flex max-w-7xl flex-wrap items-end gap-4 px-6 py-3">
           <div className="w-full">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">LSDV Genomic Surveillance · Level 2</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">LSDV Genomic Surveillance</p>
             <h1 className="font-display text-xl font-bold md:text-2xl">Mutation Distribution</h1>
             <p className="font-mono text-[11px] opacity-75">Reference {reference} · {samples.length} NCL-BAIF isolates (Dharini snippy-fasta) · {snps.length} mutations · {new Set(samples.map((s) => s.state)).size} states</p>
           </div>
@@ -185,12 +185,6 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-4 px-6 py-6">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Stat label={allMode ? `Samples with ${scope}` : "Samples with mutation"} value={hits.length} sub={`of ${samples.length} sequenced · click to show all`} tone="primary" active={filter === "all"} onClick={() => { resetTimeline(); setFilter("all"); }} />
-          <Stat label="Maharashtra" value={mh} sub="click to filter" tone="mh" active={filter === "Maharashtra"} onClick={() => toggle("Maharashtra")} />
-          <Stat label="Odisha" value={od} sub="click to filter" tone="od" active={filter === "Odisha"} onClick={() => toggle("Odisha")} />
-        </div>
-
         <div className="min-w-0 space-y-4">
             <Panel icon={Dna} title={allMode ? `All ${scope}` : "Selected mutation"}>
               {cards.length ? (
@@ -202,11 +196,19 @@ function Index() {
               ) : <p className="text-sm text-muted-foreground">No {countLabel}. Change a filter.</p>}
             </Panel>
           <Panel icon={MapPinned} title="Geographic distribution" dense>
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              {filter ? (
+                <>
+                  <span>Showing <b className="text-foreground">{filter}</b> only ({stateHits.length} of {hits.length} samples)</span>
+                  <button type="button" onClick={() => toggle(null)} className="rounded-md border border-border px-2 py-0.5 font-medium text-foreground hover:bg-muted">Show all states ✕</button>
+                </>
+              ) : <span>{hits.length} of {samples.length} samples carry the selection · click a state on the map to show only that state</span>}
+            </div>
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_250px]">
               <div className="h-[min(65vh,600px)] min-h-[340px] w-full">
-                <IndiaMap active={allMode || !!snp} all={visible} carriers={carriers} counts={counts} countLabel={countLabel} hover={hover} onHover={setHover} highlight={hoverDistrict ?? pickDistrict} focus={filter === "all" ? null : filter} blink={playing && !!frame?.dwelling} zoomTo={zoomTo} onStateClick={(n) => (n === "Maharashtra" || n === "Odisha") && toggle(n)} />
+                <IndiaMap active={allMode || !!snp} all={visible} carriers={carriers} counts={counts} countLabel={countLabel} hover={hover} onHover={setHover} highlight={hoverDistrict ?? pickDistrict} focus={filter} blink={playing && !!frame?.dwelling} zoomTo={zoomTo} onStateClick={(n) => sampledStates.has(n) && toggle(n)} />
               </div>
-              <DistrictPanel all={visible} carriers={carriers} counts={counts} active={allMode || !!snp} focus={filter === "all" ? null : filter}
+              <DistrictPanel all={visible} carriers={carriers} counts={counts} active={allMode || !!snp} focus={filter}
                 selected={pickDistrict} onSelect={setPickDistrict} onHover={setHoverDistrict} className="max-h-80 lg:h-[min(65vh,600px)] lg:max-h-none" />
             </div>
             <div className="mt-1.5 border-t border-border/70 pt-1.5">
@@ -222,17 +224,5 @@ function Index() {
         <p className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-3.5 w-3.5" /> Samples are plotted at district centroids, matched by LGD code. Only samples carrying the selection are shown. Mutations found in all samples are listed last in the mutation menu. A mutation with a combined effect (e.g. frameshift + stop gained) is counted under each of its effects, so the Effect counts can add up to more than the number of mutations. State and national boundaries: DataMeet (official Survey of India outline); district boundaries: Dharini (LGD). Reference genome: {reference}</p>
       </main>
     </div>
-  );
-}
-
-function Stat({ label, value, sub, tone, active, onClick }: { label: string; value: number; sub: string; tone: "primary" | "mh" | "od"; active: boolean; onClick: () => void }) {
-  const bar = { primary: "bg-primary", mh: "bg-mh", od: "bg-od" }[tone];
-  return (
-    <button type="button" onClick={onClick} className={`panel panel-hover stat-pop relative overflow-hidden text-left ${active ? "stat-active" : ""}`}>
-      <span className={`absolute inset-y-0 left-0 w-1 ${bar}`} />
-      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-4xl font-bold text-foreground">{value}</p>
-      <p className="text-xs text-muted-foreground">{sub}</p>
-    </button>
   );
 }

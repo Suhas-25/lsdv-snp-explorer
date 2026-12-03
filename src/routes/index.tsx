@@ -185,6 +185,14 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-4 px-6 py-6">
+        <button type="button" onClick={() => toggle(null)}
+          className={`panel panel-hover stat-pop relative w-fit min-w-[220px] overflow-hidden px-4 py-2.5 text-left ${filter ? "" : "stat-active"}`}>
+          <span className="absolute inset-y-0 left-0 w-1 bg-primary" />
+          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{allMode ? `Samples with ${scope}` : "Samples with mutation"}</p>
+          <p className="font-display text-2xl font-bold leading-tight text-foreground">{hits.length}</p>
+          <p className="text-[11px] text-muted-foreground">of {samples.length} sequenced · click to show all</p>
+        </button>
+
         <div className="min-w-0 space-y-4">
             <Panel icon={Dna} title={allMode ? `All ${scope}` : "Selected mutation"}>
               {cards.length ? (
@@ -202,7 +210,7 @@ function Index() {
                   <span>Showing <b className="text-foreground">{filter}</b> only ({stateHits.length} of {hits.length} samples)</span>
                   <button type="button" onClick={() => toggle(null)} className="rounded-md border border-border px-2 py-0.5 font-medium text-foreground hover:bg-muted">Show all states ✕</button>
                 </>
-              ) : <span>{hits.length} of {samples.length} samples carry the selection · click a state on the map to show only that state</span>}
+              ) : <span>Click a state on the map to show only that state</span>}
             </div>
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_250px]">
               <div className="h-[min(65vh,600px)] min-h-[340px] w-full">

@@ -2,7 +2,7 @@ import { geoIdentity, geoPath } from "d3-geo";
 import { useState } from "react";
 import india from "@/data/india.json";
 import districtsGeo from "@/data/districts.json";
-import { districtTone, type Sample } from "@/lib/snp-data";
+import { districtTone, prettyEffect, type Sample } from "@/lib/snp-data";
 
 const W = 460, H = 500;
 const fc = india as unknown as GeoJSON.FeatureCollection;
@@ -65,10 +65,13 @@ function placeLabels<P extends { name: string; suffix: string; x: number; y: num
 type Tip = { x: number; y: number; title: string; lines: string[] };
 
 // Short names for the per-sample effect line in the tooltip.
-const EFFECT_ABBR: Record<string, string> = {
-  Missense: "Mis", Synonymous: "Syn", Frameshift: "FS", "In-frame indel": "In-frame",
-  "Stop gained/lost": "Stop", "Start lost": "Start", "Non-coding": "Non-cod", Other: "Other",
-};
+// Sample tooltip: the sample's most common effects (all effects are listed in the JSON).
+const TOP_EFFECTS = 4;
+function effectLine(effects: Record<string, number>) {
+  const list = Object.entries(effects).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]);
+  const shown = list.slice(0, TOP_EFFECTS).map(([e, n]) => `${prettyEffect(e)} ${n}`).join(" · ");
+  return list.length > TOP_EFFECTS ? `${shown} · +${list.length - TOP_EFFECTS} more` : shown;
+}
 
 export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onHover, highlight, focus, blink, zoomTo, onStateClick }: {
   active: boolean; all: Sample[]; carriers: Set<string>;
@@ -167,7 +170,7 @@ export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onH
                               `${s.id} · ${s.location}`, `${s.district}, ${s.state} · ${s.date || "date unknown"}`,
                               counts ? `${counts.get(s.id) ?? 0} ${countLabel}` : "Carries this mutation",
                               `${s.totalMutations} mutations (${s.privateMutations} private)`,
-                              Object.entries(s.effects).filter(([, n]) => n > 0).map(([g, n]) => `${EFFECT_ABBR[g] ?? g} ${n}`).join(" · "),
+                              effectLine(s.effects),
                             ] });
                         }}
                         onMouseLeave={() => onHover(null)} />

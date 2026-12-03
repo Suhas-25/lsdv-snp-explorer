@@ -4,12 +4,14 @@ Interactive dashboard for **Level 2: mutation distribution** of Lumpy Skin Disea
 Filter mutations by variant type, impact, effect and gene, pick a mutation, and see which samples
 carry it on a district-level India map and a collection timeline.
 
-This branch (`dharini-matrix`) runs on **real data**: annotated VCFs from the Dharini `snippy-fasta`
+This dashboard runs on **real data**: annotated VCFs from the Dharini `snippy-fasta`
 pipeline, merged into a samples × mutations matrix, with districts matched by **LGD code** to
 Dharini's own district boundaries.
 
-**Live preview (this branch):** https://lsdv-snp-explorer-git-dharini-matrix-bio-info1.vercel.app
-— public, no login; updates automatically 1–2 minutes after every `git push` to `dharini-matrix`.
+**Live preview (`dynamic-filters` branch, four linked filters):** https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app
+— public, no login; updates automatically 1–2 minutes after every `git push` to `dynamic-filters`.
+The production site https://lsdv-snp-explorer.vercel.app shows `main` (the real-data dashboard,
+merged from `dharini-matrix`).
 
 > Current data: 5 NCL-BAIF isolates (Maharashtra: Ahmednagar, Nashik, Pune · Odisha: Angul, Mayurbhanj),
 > 273 unique mutations vs reference NC_003027.1.
@@ -158,7 +160,7 @@ npm run build      # production build
 
 ```sh
 cd lsdv-snp-explorer
-git checkout dharini-matrix     # this version; `main` is the older demo
+git checkout dynamic-filters    # this version (main = real-data dashboard without the new filters)
 npm install --legacy-peer-deps  # first time only
 npm run dev
 ```
@@ -172,18 +174,19 @@ e.g. `npm run dev -- --port 5191`). Open it in a browser.
 
 ### Sharing it with others
 
-**Link to share:** https://lsdv-snp-explorer-git-dharini-matrix-bio-info1.vercel.app
+**Link to share:** https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app
 
 - Anyone can open it (computer or phone), no Vercel login needed.
-- It always shows the latest push to `dharini-matrix`: run `git push`, wait 1–2 minutes, refresh.
-- To check a build: **Vercel → lsdv-snp-explorer → Deployments**, newest `dharini-matrix` row should be **Ready**.
+- It always shows the latest push to `dynamic-filters`: run `git push`, wait 1–2 minutes, refresh.
+- To check a build: **Vercel → lsdv-snp-explorer → Deployments**, newest `dynamic-filters` row should be **Ready**.
 - It is public because **Vercel Authentication is disabled** (Project → Settings → Deployment Protection).
   If that is switched back on, the link asks for a Vercel login.
 
 | Link | Shows |
 |---|---|
-| https://lsdv-snp-explorer-git-dharini-matrix-bio-info1.vercel.app | This branch (`dharini-matrix`), real Dharini data |
-| https://lsdv-snp-explorer.vercel.app | `main`: the older demo, until `dharini-matrix` is merged into `main` |
+| https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app | This branch (`dynamic-filters`): four linked filters (Type, Impact, Effect, Gene) |
+| https://lsdv-snp-explorer.vercel.app | `main`: real Dharini data, merged from `dharini-matrix` (until `dynamic-filters` is merged) |
+| https://lsdv-snp-explorer-git-dharini-matrix-bio-info1.vercel.app | Old preview of `dharini-matrix` (now merged into `main`) |
 
 The project is also connected to Lovable, which syncs from `main`.
 

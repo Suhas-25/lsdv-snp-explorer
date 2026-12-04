@@ -38,7 +38,7 @@ export function Timeline({ hits, selectedDate, cursorTime, playing, complete, on
             <span className="absolute top-7 left-0 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-muted-foreground">{monthLabel(date)}</span>
           </div>)}
           <div className="absolute inset-x-0 top-6 h-px bg-border" />
-          {events.map(([date, group]) => <span key={date} title={`${group.length} sample${group.length > 1 ? "s" : ""} · ${label(date)}`} className={`absolute bottom-[calc(100%-1.5rem)] -translate-x-1/2 font-mono text-xs font-semibold text-foreground ${selectedDate && selectedDate !== date ? "opacity-35" : ""} ${selectedDate === date ? "text-primary" : ""}`} style={{ left: `${scale.position(date)}%` }}>{group.length}</span>)}
+          {events.map(([date, group]) => <span key={date} title={`${group.length} sample${group.length > 1 ? "s" : ""} · ${label(date)}`} className={`absolute bottom-[calc(100%-1.5rem)] -translate-x-1/2 font-mono text-xs font-semibold text-foreground ${selectedDate && date > selectedDate ? "opacity-35" : ""} ${selectedDate === date ? "text-primary" : ""}`} style={{ left: `${scale.position(date)}%` }}>{group.length}</span>)}
           <div className="pointer-events-none absolute top-0 h-7 w-px bg-primary" style={{ left: `${scale.positionTime(time)}%` }}>
             <span className="absolute -top-3 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-primary" />
           </div>

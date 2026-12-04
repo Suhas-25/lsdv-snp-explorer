@@ -34,7 +34,7 @@ merged from `dharini-matrix`).
 | **Sample tooltip** | Kept short: GenBank ID, place (village, district, state) and collection date |
 | **Mutation cards** | Position, change, gene, protein change, type, effect (all parts, e.g. "Frameshift + Stop gained"), impact, samples (n of N, %) |
 | **State filter** | Click any state on the map that has samples to show only that state (map, district panel, timeline); "Show all states" clears it. No state names are hardcoded, so new states work automatically. (The old Maharashtra / Odisha summary cards were removed: they could not grow with more states, and the sample count is already in the mutation cards. The separate samples card was removed for the same reason.) |
-| **Timeline** | Real collection dates with play / pause / reset; the map zooms to each date's districts. The axis runs from the first to the last collection date (labelled at both ends), so no empty months are shown |
+| **Timeline** | Real collection dates with play / pause / reset. Playback **builds up**: samples collected on or before the current date stay on the map, and only the newly added date's districts pulse; the map zooms to fit all samples shown so far. The axis runs from the first to the last collection date (labelled at both ends), so no empty months are shown |
 
 **Selection flow: Variant type · Impact · Effect · Gene → Mutation**
 

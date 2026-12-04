@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectionEvents, collectionPlayback, collectionTimeScale, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate } from "./collection-timeline";
+import { collectionEvents, collectionPlayback, collectionTimeScale, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate, filterUpToDate } from "./collection-timeline";
 import { samplesWithSnp, snps } from "./snp-data";
 
 // 2475:C>A (LSDV005, p.Phe10Leu) is carried by all five Dharini samples.
@@ -79,6 +79,17 @@ describe("Linked collection-date filtering", () => {
     const carriers = samplesWithSnp(frameshift);
     expect(carriers.map((s) => s.id).sort()).toEqual(["PP488409", "PP488418", "PP488432", "PP488434"]);
     expect(filterCollectionDate(carriers, "2022-12-21")).toEqual([]);
+  });
+  it("builds up during playback: earlier samples stay when the timeline moves on", () => {
+    const ids = (date: string | null) => filterUpToDate(hits, date).map((s) => s.id).sort();
+    expect(ids("2022-12-21")).toEqual(["PP488403"]);
+    expect(ids("2023-08-12")).toEqual(["PP488403", "PP488409"]);
+    expect(ids("2023-08-16")).toEqual(["PP488403", "PP488409", "PP488418"]);
+    expect(ids("2023-08-22")).toEqual(["PP488403", "PP488409", "PP488418", "PP488432", "PP488434"]);
+    expect(filterUpToDate(hits, null)).toEqual(hits);
+  });
+  it("keeps only carriers of the selection while building up", () => {
+    expect(filterUpToDate(samplesWithSnp(frameshift), "2023-08-16").map((s) => s.id).sort()).toEqual(["PP488409", "PP488418"]);
   });
   it("places every sample on a district shape by LGD code", () => {
     expect(new Set(hits.map((s) => s.districtLgd))).toEqual(new Set(["466", "487", "490", "344", "365"]));

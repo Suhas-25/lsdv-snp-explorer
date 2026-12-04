@@ -4,7 +4,7 @@ import { Dna, MapPinned, CalendarRange, Activity } from "lucide-react";
 import { DistrictPanel } from "@/components/DistrictPanel";
 import { IndiaMap } from "@/components/IndiaMap";
 import { Timeline } from "@/components/Timeline";
-import { collectionEvents, collectionPlayback, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate } from "@/lib/collection-timeline";
+import { collectionEvents, collectionPlayback, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate, filterUpToDate } from "@/lib/collection-timeline";
 import {
   ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionName, optionsFor, prettyEffect, reference, samples, samplesWithSnp,
   changeFilter, selectionCounts, snps, type Field, type Filters,
@@ -91,7 +91,8 @@ function Index() {
   // District panel: hover highlights a district on the map; click zooms to it (playback takes over the camera while playing).
   const [pickDistrict, setPickDistrict] = useState<string | null>(null);
   const [hoverDistrict, setHoverDistrict] = useState<string | null>(null);
-  const zoomTo = cameraDate ? [...new Set(filterCollectionDate(stateHits, cameraDate).map((h) => h.districtLgd))] : pickDistrict ? [pickDistrict] : null;
+  // Zoom fits every sample shown so far (they build up), so earlier districts stay in view.
+  const zoomTo = cameraDate ? [...new Set(filterUpToDate(stateHits, cameraDate).map((h) => h.districtLgd))] : pickDistrict ? [pickDistrict] : null;
   useEffect(() => {
     if (!playing) return;
     let frameId = 0;
@@ -115,8 +116,11 @@ function Index() {
     setHover(null); setPickDistrict(null);
     setPlaying(true);
   };
-  const carriers = new Set(filterCollectionDate(hits, selectedDate).map((h) => h.id));
-  const visible = filterCollectionDate(samples, selectedDate);
+  // During playback the map shows all carriers collected up to the current date; only the ones
+  // collected on the current date pulse, so the newly added districts stand out.
+  const carriers = new Set(filterUpToDate(hits, selectedDate).map((h) => h.id));
+  const fresh = new Set(filterCollectionDate(hits, selectedDate).map((h) => h.id));
+  const visible = filterUpToDate(samples, selectedDate);
   const seek = (date: string) => {
     const index = dates.indexOf(date);
     if (index < 0) return;
@@ -206,7 +210,7 @@ function Index() {
             </div>
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_250px]">
               <div className="h-[min(65vh,600px)] min-h-[340px] w-full">
-                <IndiaMap active={allMode || !!snp} all={visible} carriers={carriers} counts={counts} countLabel={countLabel} hover={hover} onHover={setHover} highlight={hoverDistrict ?? pickDistrict} focus={filter} blink={playing && !!frame?.dwelling} zoomTo={zoomTo} onStateClick={(n) => sampledStates.has(n) && toggle(n)} />
+                <IndiaMap active={allMode || !!snp} all={visible} carriers={carriers} counts={counts} countLabel={countLabel} hover={hover} onHover={setHover} highlight={hoverDistrict ?? pickDistrict} focus={filter} blink={playing && !!frame?.dwelling} fresh={fresh} zoomTo={zoomTo} onStateClick={(n) => sampledStates.has(n) && toggle(n)} />
               </div>
               <DistrictPanel all={visible} carriers={carriers} counts={counts} active={allMode || !!snp} focus={filter}
                 selected={pickDistrict} onSelect={setPickDistrict} onHover={setHoverDistrict} className="max-h-80 lg:h-[min(65vh,600px)] lg:max-h-none" />

@@ -4,6 +4,13 @@ export function filterCollectionDate<T extends Pick<Sample, "date">>(samples: T[
   return date === null ? samples : samples.filter((sample) => sample.date === date);
 }
 
+// Timeline playback builds up: samples collected on or before the current date stay on the map,
+// so earlier samples do not disappear when the timeline moves on. Undated samples are left out
+// while a date is chosen (they cannot be placed in time).
+export function filterUpToDate<T extends Pick<Sample, "date">>(samples: T[], date: string | null): T[] {
+  return date === null ? samples : samples.filter((sample) => !!sample.date && sample.date <= date);
+}
+
 export function collectionEvents<T extends Pick<Sample, "date">>(samples: T[]) {
   const grouped = new Map<string, T[]>();
   for (const sample of samples) {

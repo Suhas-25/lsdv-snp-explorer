@@ -44,24 +44,24 @@ export const snps: Snp[] = data.mutations.map((m: RawMutation) => ({
   gene: m.gene, protein: m.protein, count: m.count, freq: m.freq, cls: m.class, carriers: m.carriers,
 }));
 
-// ---- Filters: Variant type, Impact, Effect, Gene ----------------------------------------------
-// Every option comes from the data (build_explorer_json.py lists types, impacts and effects), so a
-// new value in new VCFs shows up in its dropdown without code changes.
-export type Field = "type" | "impact" | "effect" | "gene";
+// ---- Filters: Effect, Gene ---------------------------------------------------------------------
+// Every option comes from the data (build_explorer_json.py lists the effects; genes come from the
+// mutations), so a new effect or gene in new VCFs shows up in its dropdown without code changes.
+export type Field = "effect" | "gene";
 export type Filters = Record<Field, string>;
-export const FIELDS: Field[] = ["type", "impact", "effect", "gene"];
+export const FIELDS: Field[] = ["effect", "gene"];
 
 // Dropdown values meaning "no filter" (for any field) and "all mutations of the selection".
 export const ANY = "__any__";
 export const ALL_MUTATIONS = "__all__";
-export const NO_FILTERS: Filters = { type: ANY, impact: ANY, effect: ANY, gene: ANY };
+export const NO_FILTERS: Filters = { effect: ANY, gene: ANY };
 
 // A mutation passes when it matches every chosen filter. Effect matches on any part of a combined
 // effect: "frameshift_variant&stop_gained" is found under Frameshift and under Stop gained, and is
 // still one mutation (never listed twice).
 function matches(s: Snp, field: Field, value: string) {
   if (value === ANY) return true;
-  return field === "effect" ? s.effects.includes(value) : s[field] === value;
+  return field === "effect" ? s.effects.includes(value) : s.gene === value;
 }
 
 function passes(s: Snp, f: Filters, skip?: Field) {
@@ -73,23 +73,22 @@ export function mutationsFor(f: Filters) {
   return snps.filter((s) => passes(s, f)).sort((a, b) => b.count - a.count || a.position - b.position);
 }
 
-// Display names, made from the data values (no fixed list).
+// Display names, made from the data values (no fixed list). Type names are for the mutation card.
 const TYPE_NAMES: Record<string, string> = { snp: "SNP", mnp: "MNP", ins: "Insertion", del: "Deletion", complex: "Complex" };
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export function prettyEffect(effect: string) {
   return capital(effect.replace(/_variant$/, "").replaceAll("_", " "));   // missense_variant → Missense
 }
+export function typeName(type: string) {
+  return TYPE_NAMES[type] ?? capital(type);   // del → Deletion; an unknown type is still shown
+}
 export function optionName(field: Field, value: string) {
-  if (field === "type") return TYPE_NAMES[value] ?? capital(value);
-  if (field === "effect") return prettyEffect(value);
-  return value;
+  return field === "effect" ? prettyEffect(value) : value;
 }
 
-// Order of each dropdown: types by count, impacts by severity, effects by count (all from the
-// JSON meta), genes by name (LSDV001 … LSDV156 follow the genome). Values not in the meta lists go last.
-const ORDER: Record<Exclude<Field, "gene">, string[]> = {
-  type: data.meta.types, impact: data.meta.impacts, effect: data.meta.effects,
-};
+// Order of each dropdown: effects by count (from the JSON meta), genes by name (LSDV001 … LSDV156
+// follow the genome). Effects not in the meta list go last.
+const EFFECT_ORDER: string[] = data.meta.effects;
 
 // Options for one dropdown, given the other active filters: only values that still have
 // mutations, each with its count. Counts for Effect can add up to more than the mutation total,
@@ -98,12 +97,12 @@ export function optionsFor(field: Field, f: Filters) {
   const counts = new Map<string, number>();
   for (const s of snps) {
     if (!passes(s, f, field)) continue;
-    const values = field === "effect" ? s.effects : [s[field]];
+    const values = field === "effect" ? s.effects : [s.gene];
     for (const v of values) if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
   }
   const rank = (v: string) => {
     if (field === "gene") return 0;
-    const i = ORDER[field].indexOf(v);
+    const i = EFFECT_ORDER.indexOf(v);
     return i < 0 ? Infinity : i;
   };
   return [...counts]

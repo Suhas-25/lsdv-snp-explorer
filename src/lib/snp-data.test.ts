@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/explorer_data.json";
 import {
-  ANY, NO_FILTERS, changeFilter, mutationsFor, optionName, optionsFor, prettyEffect, samples, selectionCounts, snps,
+  ANY, NO_FILTERS, changeFilter, mutationsFor, optionsFor, prettyEffect, samples, selectionCounts, snps, typeName,
   type Filters,
 } from "./snp-data";
 
@@ -9,22 +9,22 @@ const only = (f: Partial<Filters>): Filters => ({ ...NO_FILTERS, ...f });
 const keys = (f: Partial<Filters>) => mutationsFor(only(f)).map((m) => m.key);
 
 describe("Filter options come from the data", () => {
-  it("offers every type, impact and effect listed in the JSON, nothing hardcoded", () => {
-    expect(optionsFor("type", NO_FILTERS).map((o) => o.value).sort()).toEqual([...data.meta.types].sort());
-    expect(optionsFor("impact", NO_FILTERS).map((o) => o.value)).toEqual(data.meta.impacts);
+  it("offers every effect listed in the JSON and every gene, nothing hardcoded", () => {
     expect(optionsFor("effect", NO_FILTERS).map((o) => o.value)).toEqual(data.meta.effects);
+    expect(optionsFor("gene", NO_FILTERS).length).toBe(new Set(snps.map((s) => s.gene).filter(Boolean)).size);
   });
-  it("orders impacts by severity and effects from most to least common", () => {
-    expect(data.meta.impacts).toEqual(["HIGH", "MODERATE", "LOW", "MODIFIER"]);
+  it("orders effects from most to least common and genes by name", () => {
+    const genes = optionsFor("gene", NO_FILTERS).map((o) => o.value);
+    expect(genes.slice(0, 3)).toEqual(["LSDV003", "LSDV005", "LSDV006"]);
     const counts = optionsFor("effect", NO_FILTERS).map((o) => o.count);
     expect(counts).toEqual([...counts].sort((a, b) => b - a));
   });
   it("makes readable names from the snpEff values", () => {
     expect(prettyEffect("missense_variant")).toBe("Missense");
     expect(prettyEffect("disruptive_inframe_deletion")).toBe("Disruptive inframe deletion");
-    expect(optionName("type", "del")).toBe("Deletion");
-    expect(optionName("type", "snp")).toBe("SNP");
-    expect(optionName("type", "something_new")).toBe("Something_new");
+    expect(typeName("del")).toBe("Deletion");
+    expect(typeName("snp")).toBe("SNP");
+    expect(typeName("something_new")).toBe("Something_new");
   });
 });
 
@@ -51,29 +51,18 @@ describe("Combined effects", () => {
     expect(sum).toBe(snps.length + extra);
     expect(sum).toBe(277);
   });
-  it("Type and Impact counts add up to exactly the number of mutations", () => {
-    for (const field of ["type", "impact"] as const)
-      expect(optionsFor(field, NO_FILTERS).reduce((n, o) => n + o.count, 0)).toBe(snps.length);
-  });
 });
 
 describe("Filters work together", () => {
-  it("combines filters: insertion + frameshift = 6 frameshift insertions", () => {
-    const list = mutationsFor(only({ type: "ins", effect: "frameshift_variant" }));
-    expect(list.length).toBe(6); // 5 plain frameshift + 13856:T>TA (frameshift + stop lost + splice)
-    expect(list.every((m) => m.type === "ins" && m.effects.includes("frameshift_variant"))).toBe(true);
-  });
-  it("shows only options that still have mutations, with counts that follow the other filters", () => {
-    const f = only({ type: "snp" });
-    const effects = optionsFor("effect", f).map((o) => o.value);
-    expect(effects).not.toContain("frameshift_variant");
-    for (const o of optionsFor("effect", f)) expect(mutationsFor({ ...f, effect: o.value }).length).toBe(o.count);
+  it("shows only genes that have the chosen effect, with counts that follow it", () => {
+    const f = only({ effect: "frameshift_variant" });
     for (const o of optionsFor("gene", f)) expect(mutationsFor({ ...f, gene: o.value }).length).toBe(o.count);
+    for (const o of optionsFor("effect", only({ gene: "LSDV026" }))) expect(keys({ gene: "LSDV026", effect: o.value }).length).toBe(o.count);
   });
-  it("resets a filter that would leave nothing (SNP chosen after Frameshift)", () => {
-    const next = changeFilter(only({ effect: "frameshift_variant" }), "type", "snp");
-    expect(next).toEqual(only({ type: "snp", effect: ANY }));
-    expect(changeFilter(only({ effect: "missense_variant" }), "type", "snp")).toEqual(only({ type: "snp", effect: "missense_variant" }));
+  it("resets the gene when it has no mutations of the new effect", () => {
+    const gene = optionsFor("gene", only({ effect: "missense_variant" }))[0]!.value;
+    const other = data.meta.effects.find((e) => !keys({ effect: e, gene }).length)!;
+    expect(changeFilter(only({ effect: "missense_variant", gene }), "effect", other)).toEqual(only({ effect: other, gene: ANY }));
   });
   it("orders the mutation list from most to least common", () => {
     const counts = mutationsFor(only({ effect: "frameshift_variant" })).map((m) => m.count);

@@ -6,7 +6,7 @@ import { IndiaMap } from "@/components/IndiaMap";
 import { Timeline } from "@/components/Timeline";
 import { collectionEvents, collectionPlayback, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate, filterUpToDate } from "@/lib/collection-timeline";
 import {
-  ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionName, optionsFor, prettyEffect, reference, samples, samplesWithSnp,
+  ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionName, optionsFor, prettyEffect, typeName, reference, samples, samplesWithSnp,
   changeFilter, selectionCounts, snps, type Field, type Filters,
 } from "@/lib/snp-data";
 
@@ -24,22 +24,15 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// The four filters, in header order. All options come from the data.
+// The filters, in header order. All options come from the data.
 const FILTER_MENUS: { field: Field; title: string; all: string; width: string }[] = [
-  { field: "type", title: "Variant type", all: "All types", width: "min-w-[130px]" },
-  { field: "impact", title: "Impact", all: "All impacts", width: "min-w-[130px]" },
   { field: "effect", title: "Effect", all: "All effects", width: "w-[230px]" },
   { field: "gene", title: "Gene", all: "All genes", width: "min-w-[140px]" },
 ];
-// Words for the active filters, e.g. "HIGH-impact frameshift deletion mutations in LSDV047".
+// Words for the active filters, e.g. "frameshift mutations in LSDV047".
 function describe(f: Filters) {
-  const words = [
-    f.impact !== ANY && `${f.impact}-impact`,
-    f.effect !== ANY && prettyEffect(f.effect).toLowerCase(),
-    f.type !== ANY && optionName("type", f.type).replace(/^(?!SNP|MNP)./, (c) => c.toLowerCase()),
-    "mutations",
-  ].filter(Boolean).join(" ");
-  return `${words}${f.gene !== ANY ? ` in ${f.gene}` : ""}`;
+  const effect = f.effect !== ANY ? `${prettyEffect(f.effect).toLowerCase()} ` : "";
+  return `${effect}mutations${f.gene !== ANY ? ` in ${f.gene}` : ""}`;
 }
 // All mutations are offered. Those found in every sample are listed in their own section after
 // the ones that vary between samples, and are never picked by default (they light up every district).
@@ -61,7 +54,7 @@ function Panel({ icon: Icon, title, children, className = "", dense = false }: {
 function Index() {
   const [hover, setHover] = useState<string | null>(null);
 
-  // Variant type · Impact · Effect · Gene filters → Mutation. Each filter's options and counts
+  // Effect · Gene filters → Mutation. Each filter's options and counts
   // follow the other active filters.
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const menus = useMemo(() => FILTER_MENUS.map((m) => ({ ...m, options: optionsFor(m.field, filters) })), [filters]);
@@ -141,15 +134,14 @@ function Index() {
 
   const cards: [string, string | number][] = allMode
     ? [
-        ["Variant type", filterName("type")], ["Impact", filterName("impact")], ["Effect", filterName("effect")],
-        ["Gene", filterName("gene")], ["Mutations", options.length],
+        ["Effect", filterName("effect")], ["Gene", filterName("gene")], ["Mutations", options.length],
         ["Samples with ≥1", `${hits.length} of ${samples.length}`],
         ["Most in one sample", Math.max(0, ...[...(counts?.values() ?? [])])],
       ]
     : snp
       ? [
           ["Position", snp.position], ["Change", `${snp.ref}→${snp.alt}`], ["Gene", snp.gene || "—"], ["Protein", snp.protein || "—"],
-          ["Type", optionName("type", snp.type)], ["Effect", snp.effects.map(prettyEffect).join(" + ") || "—"], ["Impact", snp.impact || "—"],
+          ["Type", typeName(snp.type)], ["Effect", snp.effects.map(prettyEffect).join(" + ") || "—"], ["Impact", snp.impact || "—"],
           ["Samples", `${snp.count} of ${samples.length} (${Math.round(snp.freq * 100)}%)`],
         ]
       : [];

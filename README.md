@@ -1,14 +1,14 @@
 # LSDV Mutation Explorer
 
 Interactive dashboard for **Level 2: mutation distribution** of Lumpy Skin Disease Virus (LSDV) in India.
-Filter mutations by variant type, impact, effect and gene, pick a mutation, and see which samples
+Filter mutations by effect and gene, pick a mutation, and see which samples
 carry it on a district-level India map and a collection timeline.
 
 This dashboard runs on **real data**: annotated VCFs from the Dharini `snippy-fasta`
 pipeline, merged into a samples × mutations matrix, with districts matched by **LGD code** to
 Dharini's own district boundaries.
 
-**Live preview (`dynamic-filters` branch, four linked filters):** https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app
+**Live preview (`dynamic-filters` branch, dynamic Effect and Gene filters):** https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app
 — public, no login; updates automatically 1–2 minutes after every `git push` to `dynamic-filters`.
 The production site https://lsdv-snp-explorer.vercel.app shows `main` (the real-data dashboard,
 merged from `dharini-matrix`).
@@ -22,11 +22,11 @@ merged from `dharini-matrix`).
 
 | Feature | What it does |
 |---|---|
-| **Four filters** | **Variant type** (SNP, Deletion, Insertion, Complex, …), **Impact** (HIGH → MODERATE → LOW → MODIFIER), **Effect** (every snpEff effect found, e.g. Synonymous, Frameshift, Missense, Upstream gene, Stop gained …) and **Gene** (LSDV001 … by name). Every option comes **from the data**: a new type, impact, effect or gene in new VCFs appears automatically, with no code change |
-| **Linked filters** | Each dropdown shows only values that still have mutations given the other filters, with counts (e.g. Type = Insertion → Effect shows `Frameshift (6)`). If a change leaves another filter with nothing (e.g. SNP after Frameshift), that filter goes back to "All" |
-| **Combined effects** | A mutation such as `18619:AA>T` (`frameshift_variant&stop_gained`) is kept whole and found under **each** of its effects (Frameshift and Stop gained), but listed only once. So the Effect counts add up to slightly more than the number of mutations (now 277 vs 273: 3 combined mutations); Type and Impact counts add up exactly |
+| **Two filters** | **Effect** (every snpEff effect found, e.g. Synonymous, Frameshift, Missense, Upstream gene, Stop gained …) and **Gene** (LSDV001 … by name). Every option comes **from the data**: a new effect or gene in new VCFs appears automatically, with no code change. (Variant type and Impact filters were removed on mentor feedback; type and impact are still shown on the mutation cards.) |
+| **Linked filters** | Each dropdown shows only values that still have mutations given the other filter, with counts (e.g. Effect = Frameshift → Gene lists only genes with frameshifts). If a new effect leaves the chosen gene with nothing, the gene goes back to "All genes" |
+| **Combined effects** | A mutation such as `18619:AA>T` (`frameshift_variant&stop_gained`) is kept whole and found under **each** of its effects (Frameshift and Stop gained), but listed only once. So the Effect counts add up to slightly more than the number of mutations (now 277 vs 273: 3 combined mutations) |
 | **Mutation dropdown** | Mutations of the current filters in two sections: **"Varies between samples"** (most common first, e.g. `41403 GA→G · LSDV047 · 4/5`) and **"Found in all samples"** (e.g. `2475 C→A · LSDV005 · 5/5`). The default is always a varying mutation |
-| **All [selection]** | First option in the mutation list (e.g. "All HIGH-impact frameshift deletion mutations in LSDV047"): the map shows, per district, how many of those mutations its samples carry |
+| **All [selection]** | First option in the mutation list (e.g. "All frameshift mutations in LSDV047"): the map shows, per district, how many of those mutations its samples carry |
 | **All mutations listed** | All 273 mutations can be selected; counts in the dropdowns are true totals (e.g. Missense 57, All effects 273). Mutations found in every sample are kept, but placed last, so the first view still shows a mutation with a geographic pattern |
 | **India map** | Dharini district shapes; only samples **carrying the selection** get a dot, and their districts are shaded. Samples without it are not drawn (hovering a state still shows how many samples were sequenced there) |
 | **District panel** (right of the map) | Only districts with samples carrying the selection, grouped by state (collapsible), most samples first, with the number of samples (and mutation count in "All" mode). Hover highlights the district on the map, click zooms to it. Scrolls, and shows a search box from 12 districts, so it scales as samples from more districts and states are added. On narrow screens it moves below the map |
@@ -36,13 +36,13 @@ merged from `dharini-matrix`).
 | **State filter** | Click any state on the map that has samples to show only that state (map, district panel, timeline); "Show all states" clears it. No state names are hardcoded, so new states work automatically. (The old Maharashtra / Odisha summary cards were removed: they could not grow with more states, and the sample count is already in the mutation cards. The separate samples card was removed for the same reason.) |
 | **Timeline** | Real collection dates with play / pause / reset. Playback **builds up**: samples collected on or before the current date stay on the map, and only the newly added date's districts pulse; the map zooms to fit all samples shown so far. The axis runs from the first to the last collection date (labelled at both ends), so no empty months are shown |
 
-**Selection flow: Variant type · Impact · Effect · Gene → Mutation**
+**Selection flow: Effect · Gene → Mutation**
 
 ```
-Variant type ▼     Impact ▼         Effect ▼            Gene ▼              Mutation ▼
-All types (273)    All impacts      Frameshift (81)     All genes        →  All frameshift mutations (81)
-Deletion (107)     HIGH (82)        Stop gained (2)     LSDV047 (3)         ── Varies between samples ──
-Insertion (15)     …                Upstream gene (40)  …                   41403 GA→G · LSDV047 · 4/5
+Effect ▼              Gene ▼              Mutation ▼
+All effects (273)     All genes (104)  →  All frameshift mutations (81)
+Frameshift (81)       LSDV047 (3)         ── Varies between samples ──
+Stop gained (2)       …                   41403 GA→G · LSDV047 · 4/5
 ```
 - All filters start at "All"; the first view shows the most common mutation that varies between samples.
 - Changing any filter updates the options and counts of the others and selects the most common varying mutation of the new list.
@@ -94,7 +94,7 @@ Dharini boundaries/<stateLGD>.json  ─► build_map_districts.py ─► output/
 | File | One row per | Columns | Why we need it |
 |---|---|---|---|
 | `mutation_matrix.csv` | sample | `genbank_id`, then one column per mutation (`POS:REF>ALT`) with `1` = present, `0` = not found | The core result: **samples × mutations**. Input for the dashboard and for later population methods (Fisher's test, FST, PCA/clustering, Random Forest, LASSO, Isolation Forest). |
-| `mutation_info.csv` | mutation | `key, chrom, pos, ref, alt, type, effect, impact, gene, hgvs_c, protein, count, freq, class, carriers` | Describes each matrix column: what the change does (snpEff effect, impact, gene, protein), how common it is (count, freq), its class (core / shared / singleton) and who carries it. Drives the Variant type, Impact, Effect, Gene and Mutation dropdowns and the mutation cards. `effect` keeps snpEff's full value; combined effects are joined by `&`. |
+| `mutation_info.csv` | mutation | `key, chrom, pos, ref, alt, type, effect, impact, gene, hgvs_c, protein, count, freq, class, carriers` | Describes each matrix column: what the change does (snpEff effect, impact, gene, protein), how common it is (count, freq), its class (core / shared / singleton) and who carries it. Drives the Effect, Gene and Mutation dropdowns and the mutation cards (type and impact are shown on the cards). `effect` keeps snpEff's full value; combined effects are joined by `&`. |
 | `sample_info.csv` | sample | metadata (`sample_id, state, district, LGD codes, location, sample_type, host, collection_date`) + `total_mutations, private_mutations` | Describes each matrix row: where and when it was collected, and a per-sample summary. Places samples on the map/timeline; private (singleton) counts flag unusual samples (e.g. PP488403). |
 | `sample_type_summary.csv` | sample | `genbank_id` + one column per variant type found in the data (`snp, del, ins, complex`, …), most common first | How many mutations of each type every sample has. A new type becomes a new column automatically. Each mutation has one type, so a row adds up to `total_mutations`. (Replaces the old fixed `snps, indels, complex` columns of `sample_info.csv`.) |
 | `sample_effect_summary.csv` | sample | `genbank_id` + one column per snpEff effect found in the data (`synonymous_variant, frameshift_variant, missense_variant, …`), most common first | How many mutations of each effect every sample has. A new effect becomes a new column automatically. A combined-effect mutation counts under each part, so a row can add up to slightly more than `total_mutations`. Used for the effect breakdown in the map tooltip and quick comparisons between samples. |
@@ -145,7 +145,7 @@ Conservative inframe deletion 3, Conservative/Disruptive inframe insertion 2 eac
 | `src/components/Timeline.tsx` | Collection timeline with playback |
 | `src/lib/collection-timeline.ts` | Date grouping, filtering, axis range (first → last date) and playback frames (shared by timeline, map and tests) |
 | `src/routes/index.tsx` | Dashboard page: Effect → Gene → Mutation selection, cards, map, timeline |
-| `src/lib/*.test.ts` | Vitest tests for timeline playback, the four linked filters, combined effects and per-sample counts |
+| `src/lib/*.test.ts` | Vitest tests for timeline playback, the Effect and Gene filters, combined effects and per-sample counts |
 
 ---
 
@@ -188,7 +188,7 @@ e.g. `npm run dev -- --port 5191`). Open it in a browser.
 
 | Link | Shows |
 |---|---|
-| https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app | This branch (`dynamic-filters`): four linked filters (Type, Impact, Effect, Gene) |
+| https://lsdv-snp-explorer-git-dynamic-filters-bio-info1.vercel.app | This branch (`dynamic-filters`): dynamic Effect and Gene filters |
 | https://lsdv-snp-explorer.vercel.app | `main`: real Dharini data, merged from `dharini-matrix` (until `dynamic-filters` is merged) |
 | https://lsdv-snp-explorer-git-dharini-matrix-bio-info1.vercel.app | Old preview of `dharini-matrix` (now merged into `main`) |
 

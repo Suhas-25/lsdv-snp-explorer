@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
 });
 
 // The filters, in header order. All options come from the data.
-const FILTER_MENUS: { field: Field; title: string; all: string; width: string }[] = [
-  { field: "effect", title: "Effect", all: "All effects", width: "w-[230px]" },
-  { field: "gene", title: "Gene", all: "All genes", width: "min-w-[140px]" },
+const FILTER_MENUS: { field: Field; title: string; all: string }[] = [
+  { field: "effect", title: "Effect", all: "All effects" },
+  { field: "gene", title: "Gene", all: "All genes" },
 ];
 // Words for the active filters, e.g. "frameshift mutations in LSDV047".
 function describe(f: Filters) {
@@ -149,14 +149,16 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <header className="hero-band">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-end gap-4 px-6 py-3">
-          <div className="w-full">
+        <div className="mx-auto max-w-7xl px-6 py-3">
+          <div className="mb-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">LSDV Genomic Surveillance</p>
             <h1 className="font-display text-xl font-bold md:text-2xl">Mutation Distribution</h1>
             <p className="font-mono text-[11px] opacity-75">Reference {reference} · {samples.length} NCL-BAIF isolates (Dharini snippy-fasta) · {snps.length} mutations · {new Set(samples.map((s) => s.state)).size} states</p>
           </div>
+          {/* Filters on a 4-column grid like the cards below: Effect and Gene one column each, Mutation two. */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {menus.map((m) => (
-            <label key={m.field} className={`flex ${m.width} flex-col gap-0.5`}>
+            <label key={m.field} className="flex min-w-0 flex-col gap-0.5">
               <span className="text-[11px] font-medium uppercase tracking-wider opacity-80">{m.title}</span>
               <select value={filters[m.field]} onChange={(e) => chooseFilter(m.field, e.target.value)} className="snp-select">
                 <option value={ANY}>{m.all} ({m.field === "gene" ? m.options.length : mutationsFor({ ...filters, [m.field]: ANY }).length})</option>
@@ -164,7 +166,7 @@ function Index() {
               </select>
             </label>
           ))}
-          <label className="flex min-w-[260px] flex-1 flex-col gap-0.5">
+          <label className="flex min-w-0 flex-col gap-0.5 sm:col-span-2">
             <span className="text-[11px] font-medium uppercase tracking-wider opacity-80">Mutation</span>
             <select value={key} onChange={(e) => { resetTimeline(); setKey(e.target.value); }} className="snp-select">
               <option value={ALL_MUTATIONS}>All {scope} ({options.length})</option>
@@ -177,6 +179,7 @@ function Index() {
                 ))}
             </select>
           </label>
+          </div>
         </div>
       </header>
 

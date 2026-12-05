@@ -6,7 +6,7 @@ import { IndiaMap } from "@/components/IndiaMap";
 import { Timeline } from "@/components/Timeline";
 import { collectionEvents, collectionPlayback, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate, filterUpToDate } from "@/lib/collection-timeline";
 import {
-  ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionsFor, prettyEffect, typeName, reference, samples, samplesWithSnp,
+  ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionsFor, prettyEffect, typeName, samples, samplesWithSnp,
   changeFilter, selectionCounts, snps, type Field, type Filters,
 } from "@/lib/snp-data";
 
@@ -151,7 +151,6 @@ function Index() {
           <div className="mb-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">LSDV Genomic Surveillance</p>
             <h1 className="font-display text-xl font-bold md:text-2xl">Mutation Distribution</h1>
-            <p className="font-mono text-[11px] opacity-75">Reference {reference} · {samples.length} NCL-BAIF isolates (Dharini snippy-fasta) · {snps.length} mutations · {new Set(samples.map((s) => s.state)).size} states</p>
           </div>
           {/* Filters on a 4-column grid like the cards below: Impact and Gene one column each, Mutation two. */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

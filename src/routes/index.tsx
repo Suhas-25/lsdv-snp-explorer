@@ -151,6 +151,7 @@ function Index() {
           <div className="mb-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">LSDV Genomic Surveillance</p>
             <h1 className="font-display text-xl font-bold md:text-2xl">Mutation Distribution</h1>
+            <p className="font-mono text-[11px] opacity-75">{samples.length} NCL-BAIF isolates · {snps.length} mutations · {new Set(samples.map((s) => s.state)).size} states</p>
           </div>
           {/* Filters on a 4-column grid like the cards below: Impact and Gene one column each, Mutation two. */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

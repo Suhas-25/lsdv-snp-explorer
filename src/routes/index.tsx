@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Dna, MapPinned, CalendarRange, Activity } from "lucide-react";
+import { Dna, MapPinned, CalendarRange } from "lucide-react";
 import { DistrictPanel } from "@/components/DistrictPanel";
 import { IndiaMap } from "@/components/IndiaMap";
 import { Timeline } from "@/components/Timeline";
@@ -218,7 +218,6 @@ function Index() {
           </Panel>
         </div>
 
-        <p className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-3.5 w-3.5" /> Samples are plotted at district centroids, matched by LGD code. Only samples carrying the selection are shown. Mutations found in all samples are listed last in the mutation menu. A mutation with a combined effect (e.g. frameshift + stop gained) is counted under each of its effects, so the Effect counts can add up to more than the number of mutations. State and national boundaries: DataMeet (official Survey of India outline); district boundaries: Dharini (LGD). Reference genome: {reference}</p>
       </main>
     </div>
   );

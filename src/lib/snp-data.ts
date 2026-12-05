@@ -39,29 +39,28 @@ export const samples: Sample[] = data.samples.map((s: RawSample) => ({
 
 export const snps: Snp[] = data.mutations.map((m: RawMutation) => ({
   key: m.key, position: m.pos, ref: m.ref, alt: m.alt,
-  label: `${m.pos} ${m.ref}→${m.alt}${m.gene ? ` · ${m.gene}` : ""}`,
+  label: `${m.pos} ${m.ref}→${m.alt}`,   // position + change; gene and samples are on the cards
   type: m.type, effect: m.effect, effects: m.effects, impact: m.impact,
   gene: m.gene, protein: m.protein, count: m.count, freq: m.freq, cls: m.class, carriers: m.carriers,
 }));
 
-// ---- Filters: Effect, Gene ---------------------------------------------------------------------
-// Every option comes from the data (build_explorer_json.py lists the effects; genes come from the
-// mutations), so a new effect or gene in new VCFs shows up in its dropdown without code changes.
-export type Field = "effect" | "gene";
+// ---- Filters: Impact, Gene ----------------------------------------------------------------------
+// Every option comes from the data (build_explorer_json.py lists the impacts; genes come from the
+// mutations), so a new impact or gene in new VCFs shows up in its dropdown without code changes.
+// The effect is not a filter (mentor feedback); it is shown in full on the mutation card.
+export type Field = "impact" | "gene";
 export type Filters = Record<Field, string>;
-export const FIELDS: Field[] = ["effect", "gene"];
+export const FIELDS: Field[] = ["impact", "gene"];
 
 // Dropdown values meaning "no filter" (for any field) and "all mutations of the selection".
 export const ANY = "__any__";
 export const ALL_MUTATIONS = "__all__";
-export const NO_FILTERS: Filters = { effect: ANY, gene: ANY };
+export const NO_FILTERS: Filters = { impact: ANY, gene: ANY };
 
-// A mutation passes when it matches every chosen filter. Effect matches on any part of a combined
-// effect: "frameshift_variant&stop_gained" is found under Frameshift and under Stop gained, and is
-// still one mutation (never listed twice).
+// A mutation passes when it matches every chosen filter. Each mutation has exactly one impact and
+// one gene, so the option counts add up to the number of mutations.
 function matches(s: Snp, field: Field, value: string) {
-  if (value === ANY) return true;
-  return field === "effect" ? s.effects.includes(value) : s.gene === value;
+  return value === ANY || s[field] === value;
 }
 
 function passes(s: Snp, f: Filters, skip?: Field) {
@@ -82,31 +81,26 @@ export function prettyEffect(effect: string) {
 export function typeName(type: string) {
   return TYPE_NAMES[type] ?? capital(type);   // del → Deletion; an unknown type is still shown
 }
-export function optionName(field: Field, value: string) {
-  return field === "effect" ? prettyEffect(value) : value;
-}
-
-// Order of each dropdown: effects by count (from the JSON meta), genes by name (LSDV001 … LSDV156
-// follow the genome). Effects not in the meta list go last.
-const EFFECT_ORDER: string[] = data.meta.effects;
+// Order of each dropdown: impacts by severity (HIGH → MODERATE → LOW → MODIFIER, from the JSON
+// meta), genes by name (LSDV001 … LSDV156 follow the genome). Impacts not in the meta list go last.
+const IMPACT_ORDER: string[] = data.meta.impacts;
 
 // Options for one dropdown, given the other active filters: only values that still have
-// mutations, each with its count. Counts for Effect can add up to more than the mutation total,
-// because a combined-effect mutation counts under each of its parts.
+// mutations, each with its count.
 export function optionsFor(field: Field, f: Filters) {
   const counts = new Map<string, number>();
   for (const s of snps) {
     if (!passes(s, f, field)) continue;
-    const values = field === "effect" ? s.effects : [s.gene];
-    for (const v of values) if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
+    const v = s[field];
+    if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
   }
   const rank = (v: string) => {
     if (field === "gene") return 0;
-    const i = EFFECT_ORDER.indexOf(v);
+    const i = IMPACT_ORDER.indexOf(v);
     return i < 0 ? Infinity : i;
   };
   return [...counts]
-    .map(([value, count]) => ({ value, label: optionName(field, value), count }))
+    .map(([value, count]) => ({ value, label: value, count }))
     .sort((a, b) => rank(a.value) - rank(b.value) || a.value.localeCompare(b.value, undefined, { numeric: true }));
 }
 

@@ -6,7 +6,7 @@ import { IndiaMap } from "@/components/IndiaMap";
 import { Timeline } from "@/components/Timeline";
 import { collectionEvents, collectionPlayback, DATE_HOLD_MS, DATE_TRAVEL_MS, filterCollectionDate, filterUpToDate } from "@/lib/collection-timeline";
 import {
-  ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionName, optionsFor, prettyEffect, typeName, reference, samples, samplesWithSnp,
+  ALL_MUTATIONS, ANY, NO_FILTERS, mutationsFor, optionsFor, prettyEffect, typeName, reference, samples, samplesWithSnp,
   changeFilter, selectionCounts, snps, type Field, type Filters,
 } from "@/lib/snp-data";
 
@@ -26,13 +26,13 @@ export const Route = createFileRoute("/")({
 
 // The filters, in header order. All options come from the data.
 const FILTER_MENUS: { field: Field; title: string; all: string }[] = [
-  { field: "effect", title: "Effect", all: "All effects" },
+  { field: "impact", title: "Impact", all: "All impacts" },
   { field: "gene", title: "Gene", all: "All genes" },
 ];
-// Words for the active filters, e.g. "frameshift mutations in LSDV047".
+// Words for the active filters, e.g. "HIGH-impact mutations in LSDV026".
 function describe(f: Filters) {
-  const effect = f.effect !== ANY ? `${prettyEffect(f.effect).toLowerCase()} ` : "";
-  return `${effect}mutations${f.gene !== ANY ? ` in ${f.gene}` : ""}`;
+  const impact = f.impact !== ANY ? `${f.impact}-impact ` : "";
+  return `${impact}mutations${f.gene !== ANY ? ` in ${f.gene}` : ""}`;
 }
 // All mutations are offered. Those found in every sample are listed in their own section after
 // the ones that vary between samples, and are never picked by default (they light up every district).
@@ -54,7 +54,7 @@ function Panel({ icon: Icon, title, children, className = "", dense = false }: {
 function Index() {
   const [hover, setHover] = useState<string | null>(null);
 
-  // Effect · Gene filters → Mutation. Each filter's options and counts
+  // Impact · Gene filters → Mutation. Each filter's options and counts
   // follow the other active filters.
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const menus = useMemo(() => FILTER_MENUS.map((m) => ({ ...m, options: optionsFor(m.field, filters) })), [filters]);
@@ -130,13 +130,11 @@ function Index() {
     setFilters(next);
     setKey(next.gene !== ANY ? ALL_MUTATIONS : firstKey(mutationsFor(next)));
   };
-  const filterName = (field: Field) => (filters[field] === ANY ? FILTER_MENUS.find((m) => m.field === field)!.all : optionName(field, filters[field]));
+  const filterName = (field: Field) => (filters[field] === ANY ? FILTER_MENUS.find((m) => m.field === field)!.all : filters[field]);
 
   const cards: [string, string | number][] = allMode
     ? [
-        ["Effect", filterName("effect")], ["Gene", filterName("gene")], ["Mutations", options.length],
-        ["Samples with ≥1", `${hits.length} of ${samples.length}`],
-        ["Most in one sample", Math.max(0, ...[...(counts?.values() ?? [])])],
+        ["Impact", filterName("impact")], ["Gene", filterName("gene")], ["Mutations", options.length],
       ]
     : snp
       ? [
@@ -155,7 +153,7 @@ function Index() {
             <h1 className="font-display text-xl font-bold md:text-2xl">Mutation Distribution</h1>
             <p className="font-mono text-[11px] opacity-75">Reference {reference} · {samples.length} NCL-BAIF isolates (Dharini snippy-fasta) · {snps.length} mutations · {new Set(samples.map((s) => s.state)).size} states</p>
           </div>
-          {/* Filters on a 4-column grid like the cards below: Effect and Gene one column each, Mutation two. */}
+          {/* Filters on a 4-column grid like the cards below: Impact and Gene one column each, Mutation two. */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {menus.map((m) => (
             <label key={m.field} className="flex min-w-0 flex-col gap-0.5">
@@ -174,7 +172,7 @@ function Index() {
                 .filter(([, list]) => list.length)
                 .map(([title, list]) => (
                   <optgroup key={title} label={`${title} (${list.length})`}>
-                    {list.map((s) => <option key={s.key} value={s.key}>{s.label} · {s.count}/{samples.length}</option>)}
+                    {list.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
                   </optgroup>
                 ))}
             </select>
@@ -187,9 +185,9 @@ function Index() {
         <div className="min-w-0 space-y-4">
             <Panel icon={Dna} title={allMode ? `All ${scope}` : "Selected mutation"}>
               {cards.length ? (
-                <dl className="grid grid-cols-2 gap-3 font-mono text-sm sm:grid-cols-4">
+                <dl className={`grid grid-cols-2 gap-3 font-mono text-sm ${allMode ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
                   {cards.map(([k, v]) => (
-                    <div key={k} className="tile-pop min-w-0 rounded-lg bg-muted px-3 py-2"><dt className="text-[11px] uppercase text-muted-foreground">{k}</dt><dd className="truncate text-lg font-semibold text-foreground" title={String(v)}>{v}</dd></div>
+                    <div key={k} className="tile-pop min-w-0 rounded-lg bg-muted px-3 py-2"><dt className="text-[11px] uppercase text-muted-foreground">{k}</dt><dd className="break-words text-lg font-semibold leading-snug text-foreground">{v}</dd></div>
                   ))}
                 </dl>
               ) : <p className="text-sm text-muted-foreground">No {countLabel}. Change a filter.</p>}

@@ -25,7 +25,7 @@ merged from `dharini-matrix`).
 | **Two filters** | **Impact** (snpEff: HIGH → MODERATE → LOW → MODIFIER) and **Gene** (LSDV001 … by name), each with counts. Every option comes **from the data**: a new impact or gene in new VCFs appears automatically, with no code change. Each mutation has one impact, so the Impact counts add up to the number of mutations (82 + 68 + 83 + 40 = 273). (On mentor feedback the Effect and Variant type filters were removed; effect and type are shown on the mutation cards.) |
 | **Linked filters** | Each dropdown shows only values that still have mutations given the other filter, with counts (e.g. Impact = HIGH → Gene lists only genes with HIGH-impact mutations). If a new impact leaves the chosen gene with nothing, the gene goes back to "All genes" |
 | **Effect (on the card)** | The mutation card shows the full effect, never cut off; a combined snpEff effect is shown with all its parts, e.g. `18619:AA>T` → "Frameshift + Stop gained" |
-| **Mutation dropdown** | Mutations of the current filters in two sections: **"Varies between samples"** (most common first) and **"Found in all samples"**, each with its count. Options show only position and change (e.g. `41403 GA→G`); gene and number of samples are on the cards. The default is always a varying mutation |
+| **Mutation dropdown** | Mutations of the current filters as one plain list (no section headings): mutations that vary between samples first (most common first), then those found in every sample. Options show only position and change (e.g. `41403 GA→G`); gene and number of samples are on the cards. The default is always a varying mutation |
 | **All [selection]** | First option in the mutation list (e.g. "All HIGH-impact mutations in LSDV047"): the cards show impact, gene and number of mutations, and the map shows, per district, how many of those mutations its samples carry |
 | **All mutations listed** | All 273 mutations can be selected; counts in the dropdowns are true totals (e.g. HIGH 82, All impacts 273). Mutations found in every sample are kept, but placed last, so the first view still shows a mutation with a geographic pattern |
 | **India map** | Dharini district shapes; only samples **carrying the selection** get a dot, and their districts are shaded. Samples without it are not drawn (hovering a state still shows how many samples were sequenced there) |
@@ -41,8 +41,8 @@ merged from `dharini-matrix`).
 ```
 Impact ▼              Gene ▼              Mutation ▼
 All impacts (273)     All genes (104)  →  All HIGH-impact mutations (82)
-HIGH (82)             LSDV047 (3)         ── Varies between samples ──
-MODERATE (68)         …                   41403 GA→G
+HIGH (82)             LSDV047 (3)         41403 GA→G
+MODERATE (68)         …                   …
 ```
 - All filters start at "All"; the first view shows the most common mutation that varies between samples.
 - Changing any filter updates the options and counts of the others and selects the most common varying mutation of the new list.
@@ -52,9 +52,9 @@ MODERATE (68)         …                   41403 GA→G
   without scrolling the whole list. Gene names come from snpEff (`ANN` Gene_Name); non-coding mutations carry the nearest gene's name.
 
 **Mutation classes**
-- **core** – in every sample (differences of all these isolates from the reference). Shown in the dashboard
-  under "Found in all samples"; selecting one marks every sampled district. "Core" depends on the sample set:
-  with more samples, a mutation missing from even one sample moves to "Varies between samples"
+- **core** – in every sample (differences of all these isolates from the reference). Listed last in the
+  mutation dropdown; selecting one marks every sampled district. "Core" depends on the sample set:
+  with more samples, a mutation missing from even one sample becomes "shared"
 - **shared** – in some samples (the informative ones)
 - **singleton** – in one sample only (new mutation or possible artefact)
 

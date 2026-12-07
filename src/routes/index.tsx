@@ -168,13 +168,9 @@ function Index() {
             <span className="text-[11px] font-medium uppercase tracking-wider opacity-80">Mutation</span>
             <select value={key} onChange={(e) => { resetTimeline(); setKey(e.target.value); }} className="snp-select">
               <option value={ALL_MUTATIONS}>All {scope} ({options.length})</option>
-              {([["Varies between samples", options.filter((s) => s.cls !== "core")], ["Found in all samples", options.filter((s) => s.cls === "core")]] as const)
-                .filter(([, list]) => list.length)
-                .map(([title, list]) => (
-                  <optgroup key={title} label={`${title} (${list.length})`}>
-                    {list.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-                  </optgroup>
-                ))}
+              {/* One plain list: mutations that vary between samples first (most common first), then those found in every sample. */}
+              {[...options.filter((s) => s.cls !== "core"), ...options.filter((s) => s.cls === "core")]
+                .map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
             </select>
           </label>
           </div>

@@ -1,16 +1,33 @@
 {
  "meta": {
   "reference": "NC_003027.1",
-  "generated": "2026-11-23",
+  "generated": "2026-12-03",
   "n_samples": 5,
   "n_mutations": 273,
-  "effect_groups": [
-   "Missense",
-   "Synonymous",
-   "Frameshift",
-   "In-frame indel",
-   "Stop gained/lost",
-   "Non-coding"
+  "types": [
+   "snp",
+   "del",
+   "ins",
+   "complex"
+  ],
+  "impacts": [
+   "HIGH",
+   "MODERATE",
+   "LOW",
+   "MODIFIER"
+  ],
+  "effects": [
+   "synonymous_variant",
+   "frameshift_variant",
+   "missense_variant",
+   "upstream_gene_variant",
+   "disruptive_inframe_deletion",
+   "conservative_inframe_deletion",
+   "conservative_inframe_insertion",
+   "disruptive_inframe_insertion",
+   "stop_gained",
+   "splice_region_variant",
+   "stop_lost"
   ],
   "states": [
    [
@@ -32,23 +49,30 @@
    "district": "Ahmednagar",
    "district_label": "Ahmednagar",
    "district_lgd": 466,
-   "subdistrict": "",
-   "subdistrict_lgd": null,
    "location": "Karanji",
    "sample_type": "Skin Scab",
    "host": "Cattle breed HFX",
    "date": "2023-08-12",
    "total_mutations": 229,
-   "snps": 140,
-   "indels": 85,
+   "types": {
+    "snp": 140,
+    "del": 73,
+    "ins": 12,
+    "complex": 4
+   },
    "private_mutations": 7,
    "effects": {
-    "Missense": 55,
-    "Synonymous": 82,
-    "Frameshift": 57,
-    "In-frame indel": 11,
-    "Stop gained/lost": 0,
-    "Non-coding": 24
+    "synonymous_variant": 82,
+    "frameshift_variant": 57,
+    "missense_variant": 56,
+    "upstream_gene_variant": 24,
+    "disruptive_inframe_deletion": 4,
+    "conservative_inframe_deletion": 3,
+    "conservative_inframe_insertion": 2,
+    "disruptive_inframe_insertion": 2,
+    "stop_gained": 1,
+    "splice_region_variant": 0,
+    "stop_lost": 0
    }
   },
   {
@@ -59,23 +83,30 @@
    "district": "Nashik",
    "district_label": "Nashik",
    "district_lgd": 487,
-   "subdistrict": "",
-   "subdistrict_lgd": null,
    "location": "Undirwadi",
    "sample_type": "Skin Scab",
    "host": "Cattle breed HFX",
    "date": "2023-08-16",
    "total_mutations": 219,
-   "snps": 141,
-   "indels": 73,
+   "types": {
+    "snp": 141,
+    "del": 64,
+    "ins": 9,
+    "complex": 5
+   },
    "private_mutations": 5,
    "effects": {
-    "Missense": 56,
-    "Synonymous": 82,
-    "Frameshift": 49,
-    "In-frame indel": 11,
-    "Stop gained/lost": 0,
-    "Non-coding": 21
+    "synonymous_variant": 82,
+    "frameshift_variant": 49,
+    "missense_variant": 57,
+    "upstream_gene_variant": 21,
+    "disruptive_inframe_deletion": 4,
+    "conservative_inframe_deletion": 3,
+    "conservative_inframe_insertion": 2,
+    "disruptive_inframe_insertion": 2,
+    "stop_gained": 1,
+    "splice_region_variant": 0,
+    "stop_lost": 0
    }
   },
   {
@@ -86,23 +117,30 @@
    "district": "Pune",
    "district_label": "Pune",
    "district_lgd": 490,
-   "subdistrict": "",
-   "subdistrict_lgd": null,
    "location": "Gunat",
    "sample_type": "Skin Scab",
    "host": "Cattle breed HFX",
    "date": "2022-12-21",
    "total_mutations": 83,
-   "snps": 43,
-   "indels": 38,
+   "types": {
+    "snp": 43,
+    "del": 37,
+    "ins": 1,
+    "complex": 2
+   },
    "private_mutations": 15,
    "effects": {
-    "Missense": 17,
-    "Synonymous": 22,
-    "Frameshift": 25,
-    "In-frame indel": 2,
-    "Stop gained/lost": 1,
-    "Non-coding": 16
+    "synonymous_variant": 22,
+    "frameshift_variant": 25,
+    "missense_variant": 17,
+    "upstream_gene_variant": 16,
+    "disruptive_inframe_deletion": 0,
+    "conservative_inframe_deletion": 1,
+    "conservative_inframe_insertion": 1,
+    "disruptive_inframe_insertion": 0,
+    "stop_gained": 1,
+    "splice_region_variant": 0,
+    "stop_lost": 0
    }
   },
   {
@@ -113,23 +151,30 @@
    "district": "Anugul",
    "district_label": "Angul",
    "district_lgd": 344,
-   "subdistrict": "",
-   "subdistrict_lgd": null,
    "location": "Tangiri",
    "sample_type": "Skin Scab",
    "host": "Red breed GIR",
    "date": "2023-08-22",
    "total_mutations": 231,
-   "snps": 139,
-   "indels": 88,
+   "types": {
+    "snp": 139,
+    "del": 77,
+    "ins": 11,
+    "complex": 4
+   },
    "private_mutations": 7,
    "effects": {
-    "Missense": 53,
-    "Synonymous": 83,
-    "Frameshift": 58,
-    "In-frame indel": 12,
-    "Stop gained/lost": 0,
-    "Non-coding": 25
+    "synonymous_variant": 83,
+    "frameshift_variant": 58,
+    "missense_variant": 54,
+    "upstream_gene_variant": 25,
+    "disruptive_inframe_deletion": 5,
+    "conservative_inframe_deletion": 3,
+    "conservative_inframe_insertion": 2,
+    "disruptive_inframe_insertion": 2,
+    "stop_gained": 1,
+    "splice_region_variant": 1,
+    "stop_lost": 1
    }
   },
   {
@@ -140,23 +185,30 @@
    "district": "Mayurbhanj",
    "district_label": "Mayurbhanj",
    "district_lgd": 365,
-   "subdistrict": "",
-   "subdistrict_lgd": null,
    "location": "Poda",
    "sample_type": "Skin Scab",
    "host": "Red breed JERSEY JRX",
    "date": "2023-08-22",
    "total_mutations": 221,
-   "snps": 138,
-   "indels": 79,
+   "types": {
+    "snp": 138,
+    "del": 70,
+    "ins": 9,
+    "complex": 4
+   },
    "private_mutations": 1,
    "effects": {
-    "Missense": 53,
-    "Synonymous": 82,
-    "Frameshift": 54,
-    "In-frame indel": 10,
-    "Stop gained/lost": 0,
-    "Non-coding": 22
+    "synonymous_variant": 82,
+    "frameshift_variant": 54,
+    "missense_variant": 54,
+    "upstream_gene_variant": 22,
+    "disruptive_inframe_deletion": 4,
+    "conservative_inframe_deletion": 3,
+    "conservative_inframe_insertion": 1,
+    "disruptive_inframe_insertion": 2,
+    "stop_gained": 1,
+    "splice_region_variant": 0,
+    "stop_lost": 0
    }
   }
  ],
@@ -167,8 +219,10 @@
    "ref": "C",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV005",
    "hgvs_c": "c.30C>A",
@@ -190,8 +244,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV005",
    "hgvs_c": "c.91G>A",
@@ -213,8 +269,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV006",
    "hgvs_c": "c.571G>A",
@@ -236,8 +294,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV006",
    "hgvs_c": "c.336T>C",
@@ -259,8 +319,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV007",
    "hgvs_c": "c.1062T>C",
@@ -282,8 +344,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV008",
    "hgvs_c": "c.546C>T",
@@ -305,8 +369,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV003",
    "hgvs_c": "c.-4254delA",
@@ -324,8 +390,10 @@
    "ref": "C",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV010",
    "hgvs_c": "c.309G>T",
@@ -346,8 +414,10 @@
    "ref": "AAATTGTACTGAG",
    "alt": "A",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "conservative_inframe_deletion",
+   "effects": [
+    "conservative_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV011",
    "hgvs_c": "c.94_105delCTCAGTACAATT",
@@ -369,8 +439,10 @@
    "ref": "ATT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV006",
    "hgvs_c": "c.-4500_-4499delAA",
@@ -391,8 +463,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV012",
    "hgvs_c": "c.338C>T",
@@ -414,8 +488,10 @@
    "ref": "A",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV012",
    "hgvs_c": "c.213T>A",
@@ -437,8 +513,10 @@
    "ref": "ATAT",
    "alt": "TA",
    "type": "complex",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV008",
    "hgvs_c": "c.-4305_-4302delATATinsTA",
@@ -457,8 +535,10 @@
    "ref": "ATATT",
    "alt": "TA",
    "type": "complex",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV008",
    "hgvs_c": "c.-4306_-4302delAATATinsTA",
@@ -477,8 +557,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV015",
    "hgvs_c": "c.450delA",
@@ -500,8 +582,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV015",
    "hgvs_c": "c.222T>C",
@@ -523,8 +607,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV017",
    "hgvs_c": "c.311delA",
@@ -545,8 +631,10 @@
    "ref": "TTTA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV010",
    "hgvs_c": "c.-4654_-4652delTAA",
@@ -568,8 +656,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV011",
    "hgvs_c": "c.-3943delA",
@@ -589,8 +679,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV019",
    "hgvs_c": "c.827C>T",
@@ -612,8 +704,10 @@
    "ref": "GT",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV019",
    "hgvs_c": "c.687delA",
@@ -631,8 +725,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV019",
    "hgvs_c": "c.652delA",
@@ -653,8 +749,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV019",
    "hgvs_c": "c.570C>A",
@@ -675,8 +773,12 @@
    "ref": "T",
    "alt": "TA",
    "type": "ins",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant&stop_lost&splice_region_variant",
+   "effects": [
+    "frameshift_variant",
+    "stop_lost",
+    "splice_region_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV020",
    "hgvs_c": "c.964dupT",
@@ -694,8 +796,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV020",
    "hgvs_c": "c.414delA",
@@ -717,8 +821,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV021",
    "hgvs_c": "c.246C>T",
@@ -740,8 +846,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV021",
    "hgvs_c": "c.42T>C",
@@ -763,8 +871,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV014",
    "hgvs_c": "c.-4896delA",
@@ -782,8 +892,10 @@
    "ref": "A",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV022",
    "hgvs_c": "c.216T>G",
@@ -805,8 +917,10 @@
    "ref": "C",
    "alt": "CACTATT",
    "type": "ins",
-   "effect_group": "In-frame indel",
    "effect": "conservative_inframe_insertion",
+   "effects": [
+    "conservative_inframe_insertion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV022",
    "hgvs_c": "c.181_186dupAATAGT",
@@ -827,8 +941,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV015",
    "hgvs_c": "c.-4795T>C",
@@ -850,8 +966,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV015",
    "hgvs_c": "c.-4876delA",
@@ -872,8 +990,10 @@
    "ref": "AAGTATTATAGTTATAGT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV015",
    "hgvs_c": "c.-4930_-4914delACTATAACTATAATACT",
@@ -895,8 +1015,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV016",
    "hgvs_c": "c.-4986delT",
@@ -916,8 +1038,10 @@
    "ref": "C",
    "alt": "CT",
    "type": "ins",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV026",
    "hgvs_c": "c.767dupA",
@@ -936,8 +1060,10 @@
    "ref": "A",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Stop gained/lost",
    "effect": "stop_gained",
+   "effects": [
+    "stop_gained"
+   ],
    "impact": "HIGH",
    "gene": "LSDV026",
    "hgvs_c": "c.323T>A",
@@ -955,8 +1081,11 @@
    "ref": "AA",
    "alt": "T",
    "type": "complex",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant&stop_gained",
+   "effects": [
+    "frameshift_variant",
+    "stop_gained"
+   ],
    "impact": "HIGH",
    "gene": "LSDV026",
    "hgvs_c": "c.322_323delTTinsA",
@@ -977,8 +1106,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV026",
    "hgvs_c": "c.198delA",
@@ -1000,8 +1131,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV026",
    "hgvs_c": "c.33delA",
@@ -1021,8 +1154,10 @@
    "ref": "CTT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV026",
    "hgvs_c": "c.32_33delAA",
@@ -1041,8 +1176,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV027",
    "hgvs_c": "c.1315delA",
@@ -1060,8 +1197,10 @@
    "ref": "ATT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV027",
    "hgvs_c": "c.1314_1315delAA",
@@ -1079,8 +1218,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV027",
    "hgvs_c": "c.989delA",
@@ -1099,8 +1240,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV027",
    "hgvs_c": "c.568A>G",
@@ -1122,8 +1265,10 @@
    "ref": "ATT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV027",
    "hgvs_c": "c.527_528delAA",
@@ -1145,8 +1290,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV028",
    "hgvs_c": "c.993T>C",
@@ -1168,8 +1315,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV025",
    "hgvs_c": "c.-3997delT",
@@ -1189,8 +1338,10 @@
    "ref": "TAA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV025",
    "hgvs_c": "c.-3998_-3997delTT",
@@ -1209,8 +1360,10 @@
    "ref": "CA",
    "alt": "C",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV025",
    "hgvs_c": "c.-4145delT",
@@ -1228,8 +1381,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV025",
    "hgvs_c": "c.-4660delT",
@@ -1247,8 +1402,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV025",
    "hgvs_c": "c.-4692G>A",
@@ -1270,8 +1427,10 @@
    "ref": "A",
    "alt": "AT",
    "type": "ins",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV030",
    "hgvs_c": "c.647dupA",
@@ -1289,8 +1448,10 @@
    "ref": "TT",
    "alt": "A",
    "type": "complex",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV026",
    "hgvs_c": "c.-4428_-4427delAAinsT",
@@ -1308,8 +1469,10 @@
    "ref": "T",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV026",
    "hgvs_c": "c.-4428A>T",
@@ -1330,8 +1493,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV032",
    "hgvs_c": "c.1245A>G",
@@ -1353,8 +1518,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV032",
    "hgvs_c": "c.968delA",
@@ -1372,8 +1539,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV032",
    "hgvs_c": "c.66A>G",
@@ -1395,8 +1564,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV033",
    "hgvs_c": "c.2188G>A",
@@ -1418,8 +1589,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV033",
    "hgvs_c": "c.2180C>T",
@@ -1441,8 +1614,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV033",
    "hgvs_c": "c.2138delA",
@@ -1460,8 +1635,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV033",
    "hgvs_c": "c.1410C>T",
@@ -1483,8 +1660,10 @@
    "ref": "TAA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV033",
    "hgvs_c": "c.827_828delTT",
@@ -1506,8 +1685,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV030",
    "hgvs_c": "c.-4598delA",
@@ -1528,8 +1709,10 @@
    "ref": "ATT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV030",
    "hgvs_c": "c.-4599_-4598delAA",
@@ -1547,8 +1730,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV036",
    "hgvs_c": "c.292C>T",
@@ -1570,8 +1755,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV036",
    "hgvs_c": "c.41C>A",
@@ -1593,8 +1780,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV035",
    "hgvs_c": "c.64G>A",
@@ -1616,8 +1805,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV035",
    "hgvs_c": "c.389T>C",
@@ -1639,8 +1830,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV035",
    "hgvs_c": "c.890T>C",
@@ -1662,8 +1855,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV035",
    "hgvs_c": "c.1188G>A",
@@ -1685,8 +1880,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV038",
    "hgvs_c": "c.612T>C",
@@ -1708,8 +1905,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV039",
    "hgvs_c": "c.2844delA",
@@ -1727,8 +1926,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV039",
    "hgvs_c": "c.1935delA",
@@ -1750,8 +1951,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV039",
    "hgvs_c": "c.1586delA",
@@ -1772,8 +1975,10 @@
    "ref": "ATT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV039",
    "hgvs_c": "c.1585_1586delAA",
@@ -1791,8 +1996,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV039",
    "hgvs_c": "c.1116T>C",
@@ -1814,8 +2021,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV039",
    "hgvs_c": "c.510G>A",
@@ -1837,8 +2046,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV039",
    "hgvs_c": "c.403delA",
@@ -1856,8 +2067,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV039",
    "hgvs_c": "c.245delA",
@@ -1879,8 +2092,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV040",
    "hgvs_c": "c.216delT",
@@ -1901,8 +2116,10 @@
    "ref": "CTT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV040",
    "hgvs_c": "c.215_216delTT",
@@ -1920,8 +2137,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV041",
    "hgvs_c": "c.135A>G",
@@ -1943,8 +2162,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV041",
    "hgvs_c": "c.39C>T",
@@ -1966,8 +2187,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV042",
    "hgvs_c": "c.1601delA",
@@ -1989,8 +2212,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV042",
    "hgvs_c": "c.961delT",
@@ -2010,8 +2235,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV042",
    "hgvs_c": "c.678T>C",
@@ -2033,8 +2260,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV042",
    "hgvs_c": "c.279C>T",
@@ -2056,8 +2285,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV043",
    "hgvs_c": "c.128delA",
@@ -2077,8 +2308,10 @@
    "ref": "CTT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV043",
    "hgvs_c": "c.127_128delAA",
@@ -2097,8 +2330,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV043",
    "hgvs_c": "c.66delT",
@@ -2118,8 +2353,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV045",
    "hgvs_c": "c.183T>C",
@@ -2141,8 +2378,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV039",
    "hgvs_c": "c.-4866delA",
@@ -2164,8 +2403,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV047",
    "hgvs_c": "c.693C>T",
@@ -2187,8 +2428,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV047",
    "hgvs_c": "c.281delT",
@@ -2209,8 +2452,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV047",
    "hgvs_c": "c.258delA",
@@ -2231,8 +2476,10 @@
    "ref": "ATT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV047",
    "hgvs_c": "c.257_258delAA",
@@ -2250,8 +2497,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV050",
    "hgvs_c": "c.1256delA",
@@ -2270,8 +2519,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV050",
    "hgvs_c": "c.939T>C",
@@ -2293,8 +2544,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV051",
    "hgvs_c": "c.100G>A",
@@ -2312,8 +2565,10 @@
    "ref": "CA",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV054",
    "hgvs_c": "c.293delA",
@@ -2334,8 +2589,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV054",
    "hgvs_c": "c.1292delA",
@@ -2354,8 +2611,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV056",
    "hgvs_c": "c.33G>A",
@@ -2377,8 +2636,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV056",
    "hgvs_c": "c.512A>G",
@@ -2400,8 +2661,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV061",
    "hgvs_c": "c.245T>C",
@@ -2423,8 +2686,10 @@
    "ref": "C",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV057",
    "hgvs_c": "c.-2911G>C",
@@ -2446,8 +2711,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV063",
    "hgvs_c": "c.364delA",
@@ -2469,8 +2736,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-1617delT",
@@ -2490,8 +2759,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-2171delT",
@@ -2511,8 +2782,10 @@
    "ref": "AGCA",
    "alt": "GC",
    "type": "complex",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-2181_-2178delTGCTinsGC",
@@ -2530,8 +2803,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV067",
    "hgvs_c": "c.453C>T",
@@ -2552,8 +2827,10 @@
    "ref": "GCGA",
    "alt": "G",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_deletion",
+   "effects": [
+    "disruptive_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV067",
    "hgvs_c": "c.519_521delCGA",
@@ -2574,8 +2851,10 @@
    "ref": "A",
    "alt": "AT",
    "type": "ins",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-2827_-2826insA",
@@ -2595,8 +2874,10 @@
    "ref": "A",
    "alt": "ATT",
    "type": "ins",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-2827_-2826insAA",
@@ -2614,8 +2895,10 @@
    "ref": "GAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-4780_-4779delTT",
@@ -2635,8 +2918,10 @@
    "ref": "AAGA",
    "alt": "G",
    "type": "complex",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV062",
    "hgvs_c": "c.-4789_-4786delTCTTinsC",
@@ -2654,8 +2939,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV071",
    "hgvs_c": "c.126T>C",
@@ -2676,8 +2963,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV071",
    "hgvs_c": "c.378delA",
@@ -2695,8 +2984,10 @@
    "ref": "CA",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV071",
    "hgvs_c": "c.438delA",
@@ -2717,8 +3008,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV073",
    "hgvs_c": "c.218G>A",
@@ -2739,8 +3032,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV073",
    "hgvs_c": "c.324C>T",
@@ -2761,8 +3056,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV074",
    "hgvs_c": "c.147delT",
@@ -2783,8 +3080,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV075",
    "hgvs_c": "c.1796T>C",
@@ -2805,8 +3104,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV075",
    "hgvs_c": "c.1550delA",
@@ -2827,8 +3128,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV075",
    "hgvs_c": "c.972A>G",
@@ -2849,8 +3152,10 @@
    "ref": "GT",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV075",
    "hgvs_c": "c.621delA",
@@ -2870,8 +3175,10 @@
    "ref": "T",
    "alt": "TA",
    "type": "ins",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV072",
    "hgvs_c": "c.-4045_-4044insT",
@@ -2892,8 +3199,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV076",
    "hgvs_c": "c.447G>A",
@@ -2911,8 +3220,10 @@
    "ref": "T",
    "alt": "TA",
    "type": "ins",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV077",
    "hgvs_c": "c.943_944insA",
@@ -2933,8 +3244,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV079",
    "hgvs_c": "c.240G>A",
@@ -2955,8 +3268,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV079",
    "hgvs_c": "c.343delA",
@@ -2977,8 +3292,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV079",
    "hgvs_c": "c.510A>G",
@@ -2999,8 +3316,10 @@
    "ref": "GAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV079",
    "hgvs_c": "c.604_605delAA",
@@ -3021,8 +3340,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV080",
    "hgvs_c": "c.312G>A",
@@ -3043,8 +3364,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV080",
    "hgvs_c": "c.250delA",
@@ -3064,8 +3387,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV081",
    "hgvs_c": "c.349delA",
@@ -3086,8 +3411,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV081",
    "hgvs_c": "c.711delA",
@@ -3106,8 +3433,10 @@
    "ref": "TAA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV081",
    "hgvs_c": "c.710_711delAA",
@@ -3126,8 +3455,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV083",
    "hgvs_c": "c.252G>A",
@@ -3148,8 +3479,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV083",
    "hgvs_c": "c.865delA",
@@ -3169,8 +3502,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV083",
    "hgvs_c": "c.1947A>G",
@@ -3191,8 +3526,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV085",
    "hgvs_c": "c.77delA",
@@ -3213,8 +3550,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV086",
    "hgvs_c": "c.189G>A",
@@ -3235,8 +3574,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV087",
    "hgvs_c": "c.109G>T",
@@ -3255,8 +3596,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV087",
    "hgvs_c": "c.198T>C",
@@ -3277,8 +3620,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV087",
    "hgvs_c": "c.595delT",
@@ -3296,8 +3641,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV088",
    "hgvs_c": "c.1599G>A",
@@ -3318,8 +3665,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV088",
    "hgvs_c": "c.1299T>C",
@@ -3340,8 +3689,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV089",
    "hgvs_c": "c.674C>T",
@@ -3362,8 +3713,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV089",
    "hgvs_c": "c.381T>C",
@@ -3384,8 +3737,10 @@
    "ref": "A",
    "alt": "AT",
    "type": "ins",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV088",
    "hgvs_c": "c.-927_-926insA",
@@ -3406,8 +3761,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV090",
    "hgvs_c": "c.1458T>C",
@@ -3428,8 +3785,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV091",
    "hgvs_c": "c.315G>A",
@@ -3450,8 +3809,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV091",
    "hgvs_c": "c.83C>T",
@@ -3472,8 +3833,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV094",
    "hgvs_c": "c.1653T>C",
@@ -3494,8 +3857,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV094",
    "hgvs_c": "c.1482C>T",
@@ -3516,8 +3881,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV094",
    "hgvs_c": "c.924C>A",
@@ -3538,8 +3905,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV094",
    "hgvs_c": "c.245C>T",
@@ -3560,8 +3929,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV094",
    "hgvs_c": "c.240G>A",
@@ -3582,8 +3953,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV094",
    "hgvs_c": "c.81G>A",
@@ -3604,8 +3977,10 @@
    "ref": "GT",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV095",
    "hgvs_c": "c.190delA",
@@ -3626,8 +4001,10 @@
    "ref": "TGAA",
    "alt": "T",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "conservative_inframe_deletion",
+   "effects": [
+    "conservative_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV096",
    "hgvs_c": "c.85_87delGAA",
@@ -3648,8 +4025,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV097",
    "hgvs_c": "c.204G>A",
@@ -3670,8 +4049,10 @@
    "ref": "T",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV098",
    "hgvs_c": "c.1254A>C",
@@ -3692,8 +4073,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV098",
    "hgvs_c": "c.906C>T",
@@ -3714,8 +4097,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV098",
    "hgvs_c": "c.489A>G",
@@ -3736,8 +4121,10 @@
    "ref": "CA",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV099",
    "hgvs_c": "c.269delA",
@@ -3758,8 +4145,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV101",
    "hgvs_c": "c.2211A>G",
@@ -3780,8 +4169,10 @@
    "ref": "GTTA",
    "alt": "ATTG",
    "type": "complex",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV101",
    "hgvs_c": "c.2169_2172delTAACinsCAAT",
@@ -3802,8 +4193,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV101",
    "hgvs_c": "c.1125T>C",
@@ -3824,8 +4217,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV103",
    "hgvs_c": "c.506delA",
@@ -3846,8 +4241,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV103",
    "hgvs_c": "c.265A>G",
@@ -3868,8 +4265,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV103",
    "hgvs_c": "c.215C>T",
@@ -3890,8 +4289,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV103",
    "hgvs_c": "c.66T>C",
@@ -3912,8 +4313,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV100",
    "hgvs_c": "c.-4310delA",
@@ -3934,8 +4337,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV100",
    "hgvs_c": "c.-4568delA",
@@ -3954,8 +4359,10 @@
    "ref": "CT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV108",
    "hgvs_c": "c.1009delA",
@@ -3975,8 +4382,10 @@
    "ref": "CTT",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV108",
    "hgvs_c": "c.1008_1009delAA",
@@ -3994,8 +4403,10 @@
    "ref": "T",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV108",
    "hgvs_c": "c.459A>C",
@@ -4016,8 +4427,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV108",
    "hgvs_c": "c.50C>A",
@@ -4038,8 +4451,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV110",
    "hgvs_c": "c.58G>A",
@@ -4060,8 +4475,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV110",
    "hgvs_c": "c.247C>T",
@@ -4082,8 +4499,10 @@
    "ref": "A",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV110",
    "hgvs_c": "c.1373A>C",
@@ -4104,8 +4523,10 @@
    "ref": "A",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV113",
    "hgvs_c": "c.183T>G",
@@ -4126,8 +4547,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV112",
    "hgvs_c": "c.335delA",
@@ -4145,8 +4568,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV112",
    "hgvs_c": "c.816delA",
@@ -4167,8 +4592,10 @@
    "ref": "A",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV114",
    "hgvs_c": "c.60A>C",
@@ -4189,8 +4616,10 @@
    "ref": "GAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV114",
    "hgvs_c": "c.341_342delAA",
@@ -4211,8 +4640,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV114",
    "hgvs_c": "c.412delA",
@@ -4233,8 +4664,10 @@
    "ref": "TAAA",
    "alt": "T",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "conservative_inframe_deletion",
+   "effects": [
+    "conservative_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV115",
    "hgvs_c": "c.400_402delAAA",
@@ -4255,8 +4688,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV115",
    "hgvs_c": "c.687A>G",
@@ -4277,8 +4712,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV115",
    "hgvs_c": "c.957G>A",
@@ -4299,8 +4736,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV116",
    "hgvs_c": "c.888A>G",
@@ -4321,8 +4760,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV116",
    "hgvs_c": "c.1260G>T",
@@ -4343,8 +4784,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV116",
    "hgvs_c": "c.1501delA",
@@ -4365,8 +4808,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV116",
    "hgvs_c": "c.1645delA",
@@ -4387,8 +4832,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV117",
    "hgvs_c": "c.123T>C",
@@ -4409,8 +4856,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV117",
    "hgvs_c": "c.88C>T",
@@ -4431,8 +4880,10 @@
    "ref": "T",
    "alt": "TTGG",
    "type": "ins",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_insertion",
+   "effects": [
+    "disruptive_inframe_insertion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV119",
    "hgvs_c": "c.251_252insCCA",
@@ -4453,8 +4904,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV120",
    "hgvs_c": "c.164delA",
@@ -4475,8 +4928,11 @@
    "ref": "ATATA",
    "alt": "TAT",
    "type": "complex",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant&missense_variant",
+   "effects": [
+    "frameshift_variant",
+    "missense_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV122",
    "hgvs_c": "c.113_117delATATAinsTAT",
@@ -4497,8 +4953,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV122",
    "hgvs_c": "c.422delA",
@@ -4516,8 +4974,10 @@
    "ref": "GAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV122",
    "hgvs_c": "c.421_422delAA",
@@ -4537,8 +4997,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV122",
    "hgvs_c": "c.474G>A",
@@ -4559,8 +5021,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV122",
    "hgvs_c": "c.495T>C",
@@ -4581,8 +5045,10 @@
    "ref": "TAAA",
    "alt": "T",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_deletion",
+   "effects": [
+    "disruptive_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV123",
    "hgvs_c": "c.327_329delAAA",
@@ -4603,8 +5069,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV123",
    "hgvs_c": "c.406delA",
@@ -4623,8 +5091,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV126",
    "hgvs_c": "c.178G>A",
@@ -4645,8 +5115,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV126",
    "hgvs_c": "c.253G>A",
@@ -4667,8 +5139,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV126",
    "hgvs_c": "c.459A>G",
@@ -4689,8 +5163,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV127",
    "hgvs_c": "c.664delA",
@@ -4709,8 +5185,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV127",
    "hgvs_c": "c.779C>T",
@@ -4731,8 +5209,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV128",
    "hgvs_c": "c.608C>T",
@@ -4753,8 +5233,10 @@
    "ref": "A",
    "alt": "ATTT",
    "type": "ins",
-   "effect_group": "In-frame indel",
    "effect": "conservative_inframe_insertion",
+   "effects": [
+    "conservative_inframe_insertion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV128",
    "hgvs_c": "c.467_469dupAAA",
@@ -4775,8 +5257,10 @@
    "ref": "C",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV129",
    "hgvs_c": "c.44C>A",
@@ -4797,8 +5281,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV129",
    "hgvs_c": "c.359delA",
@@ -4818,8 +5304,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV131",
    "hgvs_c": "c.264G>A",
@@ -4840,8 +5328,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV133",
    "hgvs_c": "c.107C>T",
@@ -4862,8 +5352,10 @@
    "ref": "T",
    "alt": "TA",
    "type": "ins",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV133",
    "hgvs_c": "c.139dupA",
@@ -4881,8 +5373,10 @@
    "ref": "T",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV133",
    "hgvs_c": "c.699T>A",
@@ -4903,8 +5397,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV133",
    "hgvs_c": "c.932delA",
@@ -4923,8 +5419,10 @@
    "ref": "AAAT",
    "alt": "A",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_deletion",
+   "effects": [
+    "disruptive_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV133",
    "hgvs_c": "c.1142_1144delAAT",
@@ -4945,8 +5443,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV133",
    "hgvs_c": "c.1302T>C",
@@ -4967,8 +5467,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV133",
    "hgvs_c": "c.1374T>C",
@@ -4989,8 +5491,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV128",
    "hgvs_c": "c.-3621delT",
@@ -5010,8 +5514,10 @@
    "ref": "GAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV128",
    "hgvs_c": "c.-3622_-3621delTT",
@@ -5029,8 +5535,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV134",
    "hgvs_c": "c.980A>G",
@@ -5051,8 +5559,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV134",
    "hgvs_c": "c.1443C>T",
@@ -5073,8 +5583,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV134",
    "hgvs_c": "c.2982G>A",
@@ -5095,8 +5607,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV134",
    "hgvs_c": "c.3167A>G",
@@ -5117,8 +5631,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV134",
    "hgvs_c": "c.5529C>T",
@@ -5139,8 +5655,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV135",
    "hgvs_c": "c.1072delA",
@@ -5161,8 +5679,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV136",
    "hgvs_c": "c.238A>G",
@@ -5183,8 +5703,10 @@
    "ref": "GA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV136",
    "hgvs_c": "c.380delA",
@@ -5205,8 +5727,10 @@
    "ref": "GAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV137",
    "hgvs_c": "c.217_218delAA",
@@ -5226,8 +5750,10 @@
    "ref": "GAAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_deletion",
+   "effects": [
+    "disruptive_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV137",
    "hgvs_c": "c.216_218delAAA",
@@ -5245,8 +5771,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV137",
    "hgvs_c": "c.339T>C",
@@ -5267,8 +5795,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV137",
    "hgvs_c": "c.375G>A",
@@ -5289,8 +5819,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV137",
    "hgvs_c": "c.732C>T",
@@ -5311,8 +5843,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV140",
    "hgvs_c": "c.395C>T",
@@ -5333,8 +5867,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV140",
    "hgvs_c": "c.455C>T",
@@ -5355,8 +5891,10 @@
    "ref": "GTAA",
    "alt": "G",
    "type": "del",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_deletion",
+   "effects": [
+    "disruptive_inframe_deletion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV141",
    "hgvs_c": "c.521_523delATA",
@@ -5377,8 +5915,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV142",
    "hgvs_c": "c.146delA",
@@ -5398,8 +5938,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV143",
    "hgvs_c": "c.401G>A",
@@ -5420,8 +5962,10 @@
    "ref": "T",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV143",
    "hgvs_c": "c.588T>A",
@@ -5442,8 +5986,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV144",
    "hgvs_c": "c.499G>A",
@@ -5464,8 +6010,10 @@
    "ref": "T",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV144",
    "hgvs_c": "c.653T>A",
@@ -5486,8 +6034,10 @@
    "ref": "G",
    "alt": "GT",
    "type": "ins",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV144",
    "hgvs_c": "c.1640dupT",
@@ -5508,8 +6058,10 @@
    "ref": "A",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV145",
    "hgvs_c": "c.865A>C",
@@ -5530,8 +6082,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV145",
    "hgvs_c": "c.1532T>C",
@@ -5552,8 +6106,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV145",
    "hgvs_c": "c.1809T>C",
@@ -5574,8 +6130,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV146",
    "hgvs_c": "c.-116delT",
@@ -5594,8 +6152,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV146",
    "hgvs_c": "c.276C>T",
@@ -5616,8 +6176,10 @@
    "ref": "C",
    "alt": "CA",
    "type": "ins",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV147",
    "hgvs_c": "c.-9_-8insA",
@@ -5635,8 +6197,10 @@
    "ref": "G",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV148",
    "hgvs_c": "c.75G>T",
@@ -5657,8 +6221,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV148",
    "hgvs_c": "c.219T>C",
@@ -5679,8 +6245,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV148",
    "hgvs_c": "c.494G>A",
@@ -5701,8 +6269,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV149",
    "hgvs_c": "c.-11delT",
@@ -5720,8 +6290,10 @@
    "ref": "T",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV149",
    "hgvs_c": "c.810T>C",
@@ -5742,8 +6314,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV149",
    "hgvs_c": "c.946C>T",
@@ -5764,8 +6338,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV150",
    "hgvs_c": "c.-31delA",
@@ -5783,8 +6359,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV150",
    "hgvs_c": "c.364G>A",
@@ -5803,8 +6381,10 @@
    "ref": "AT",
    "alt": "A",
    "type": "del",
-   "effect_group": "Non-coding",
    "effect": "upstream_gene_variant",
+   "effects": [
+    "upstream_gene_variant"
+   ],
    "impact": "MODIFIER",
    "gene": "LSDV151",
    "hgvs_c": "c.-16delT",
@@ -5824,8 +6404,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV151",
    "hgvs_c": "c.512G>A",
@@ -5846,8 +6428,10 @@
    "ref": "A",
    "alt": "AAAT",
    "type": "ins",
-   "effect_group": "In-frame indel",
    "effect": "disruptive_inframe_insertion",
+   "effects": [
+    "disruptive_inframe_insertion"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV151",
    "hgvs_c": "c.728_730dupATA",
@@ -5868,8 +6452,10 @@
    "ref": "C",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV151",
    "hgvs_c": "c.1121C>A",
@@ -5890,8 +6476,10 @@
    "ref": "A",
    "alt": "C",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV151",
    "hgvs_c": "c.1311A>C",
@@ -5912,8 +6500,10 @@
    "ref": "TA",
    "alt": "T",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV151",
    "hgvs_c": "c.1571delA",
@@ -5934,8 +6524,10 @@
    "ref": "G",
    "alt": "A",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV152",
    "hgvs_c": "c.13G>A",
@@ -5956,8 +6548,10 @@
    "ref": "A",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Missense",
    "effect": "missense_variant",
+   "effects": [
+    "missense_variant"
+   ],
    "impact": "MODERATE",
    "gene": "LSDV152",
    "hgvs_c": "c.164A>T",
@@ -5978,8 +6572,10 @@
    "ref": "CA",
    "alt": "C",
    "type": "del",
-   "effect_group": "Frameshift",
    "effect": "frameshift_variant",
+   "effects": [
+    "frameshift_variant"
+   ],
    "impact": "HIGH",
    "gene": "LSDV152",
    "hgvs_c": "c.305delA",
@@ -5998,8 +6594,10 @@
    "ref": "A",
    "alt": "G",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV152",
    "hgvs_c": "c.681A>G",
@@ -6020,8 +6618,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV152",
    "hgvs_c": "c.1194C>T",
@@ -6042,8 +6642,10 @@
    "ref": "C",
    "alt": "T",
    "type": "snp",
-   "effect_group": "Synonymous",
    "effect": "synonymous_variant",
+   "effects": [
+    "synonymous_variant"
+   ],
    "impact": "LOW",
    "gene": "LSDV152",
    "hgvs_c": "c.1362C>T",

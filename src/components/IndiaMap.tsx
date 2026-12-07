@@ -65,17 +65,13 @@ function placeLabels<P extends { name: string; suffix: string; x: number; y: num
 type Tip = { x: number; y: number; title: string; lines: string[] };
 
 // Short names for the per-sample effect line in the tooltip.
-const EFFECT_ABBR: Record<string, string> = {
-  Missense: "Mis", Synonymous: "Syn", Frameshift: "FS", "In-frame indel": "In-frame",
-  "Stop gained/lost": "Stop", "Start lost": "Start", "Non-coding": "Non-cod", Other: "Other",
-};
-
-export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onHover, highlight, focus, blink, zoomTo, onStateClick }: {
+export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onHover, highlight, focus, blink, fresh, zoomTo, onStateClick }: {
   active: boolean; all: Sample[]; carriers: Set<string>;
   counts: Map<string, number> | null; countLabel: string;   // "All <effect>" mode: mutations per sample
   hover: string | null; onHover: (id: string | null) => void;
   highlight: string | null;   // district LGD code hovered or picked in the district panel
-  focus: string | null; blink: boolean; zoomTo: string[] | null; onStateClick: (n: string) => void;
+  focus: string | null; blink: boolean; fresh?: Set<string>;   // fresh: samples of the current timeline date (they pulse)
+  zoomTo: string[] | null; onStateClick: (n: string) => void;
 }) {
   const [tip, setTip] = useState<Tip | null>(null);
   const [hoverState, setHoverState] = useState<string | null>(null);
@@ -134,7 +130,7 @@ export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onH
           {active && labels.map(({ lgd, name, suffix, x, y, lx, ly, anchor: ta }) => {
             const list = groups[lgd] ?? [];
             const state = list[0]?.state ?? "";
-            const blinking = blink && list.some((sample) => carriers.has(sample.id)) && (!focus || focus === state);
+            const blinking = blink && list.some((sample) => carriers.has(sample.id) && (!fresh || fresh.has(sample.id))) && (!focus || focus === state);
             const dx = lx - x, dy = ly - y, len = Math.hypot(dx, dy) || 1;
             return (
               <g key={lgd} className={`pointer-events-none transition-opacity ${focus && focus !== state ? "opacity-25" : ""}`}>
@@ -155,20 +151,16 @@ export function IndiaMap({ active, all, carriers, counts, countLabel, hover, onH
                     <g key={s.id} className="pointer-events-auto">
                       {hover === s.id && <circle cx={cx} cy={cy} r={8} className={`${col} animate-ping opacity-60`} style={{ fill: tone }} />}
                       <circle cx={cx} cy={cy} r={has ? 5.5 : 4.5}
-                        className={`map-dot ${blinking && has ? "district-blink" : ""} ${hover === s.id ? "map-dot-active" : ""} ${has ? col : "fill-background"} stroke-card stroke-[1.5]`}
+                        className={`map-dot ${blinking && has && (!fresh || fresh.has(s.id)) ? "district-blink" : ""} ${hover === s.id ? "map-dot-active" : ""} ${has ? col : "fill-background"} stroke-card stroke-[1.5]`}
                         style={has ? { fill: tone } : undefined}
                         onMouseEnter={(e) => {
                           onHover(s.id);
                           const svg = e.currentTarget.ownerSVGElement;
                           if (!svg) return;
                           const rr = svg.getBoundingClientRect();
-                          setTip({ x: e.clientX - rr.left, y: e.clientY - rr.top, title: s.sampleId,
-                            lines: [
-                              `${s.id} · ${s.location}`, `${s.district}, ${s.state} · ${s.date || "date unknown"}`,
-                              counts ? `${counts.get(s.id) ?? 0} ${countLabel}` : "Carries this mutation",
-                              `${s.totalMutations} mutations (${s.privateMutations} private)`,
-                              Object.entries(s.effects).filter(([, n]) => n > 0).map(([g, n]) => `${EFFECT_ABBR[g] ?? g} ${n}`).join(" · "),
-                            ] });
+                          setTip({ x: e.clientX - rr.left, y: e.clientY - rr.top, title: s.id,
+                            // Kept short: GenBank ID, place and date only.
+                            lines: [[s.location, s.district, s.state].filter(Boolean).join(", "), s.date || "date unknown"] });
                         }}
                         onMouseLeave={() => onHover(null)} />
                     </g>

@@ -17,7 +17,7 @@ export type Sample = {
   host: string;
   date: string;          // YYYY-MM-DD, "" when unknown
   totalMutations: number;
-  privateMutations: number;
+  uniqueMutations: number;
   effects: Record<string, number>;
 };
 
@@ -33,7 +33,7 @@ export const samples: Sample[] = data.samples.map((s: RawSample) => ({
   id: s.id, sampleId: s.sample_id, state: s.state, stateLgd: s.state_lgd,
   district: s.district_label || s.district, districtLgd: String(s.district_lgd ?? ""),
   location: s.location, type: s.sample_type, host: s.host, date: s.date ?? "",
-  totalMutations: s.total_mutations, privateMutations: s.private_mutations,
+  totalMutations: s.total_mutations, uniqueMutations: s.unique_mutations,
   effects: s.effects as Record<string, number>,
 }));
 

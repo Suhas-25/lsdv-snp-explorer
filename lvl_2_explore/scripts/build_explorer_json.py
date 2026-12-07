@@ -73,7 +73,7 @@ def main():
             "date": s.collection_date or None,
             "total_mutations": int(s.total_mutations),
             "types": {t: int(type_table.loc[s.genbank_id, t]) for t in type_table.columns},
-            "private_mutations": int(s.private_mutations),
+            "unique_mutations": int(s.unique_mutations),
             "effects": {e: int(effects.loc[s.genbank_id, e]) for e in effect_names},
         })
 

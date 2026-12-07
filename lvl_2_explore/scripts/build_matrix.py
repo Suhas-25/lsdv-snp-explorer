@@ -173,7 +173,7 @@ def main():
         stats.append({
             "genbank_id": sid,
             "total_mutations": len(ks),
-            "private_mutations": len(ks & singletons),
+            "unique_mutations": len(ks & singletons),
         })
     stats = pd.DataFrame(stats)
 
@@ -222,7 +222,7 @@ def main():
     print(effect_totals.loc[effect_names].to_string())
     print("\nPer sample:")
     print(sample_info[["genbank_id", "district_map_name", "collection_date",
-                       "total_mutations", "private_mutations"]].to_string(index=False))
+                       "total_mutations", "unique_mutations"]].to_string(index=False))
     if missing_meta:
         print(f"\n  ! No metadata row for: {', '.join(missing_meta)}")
     print(f"\nWrote 5 files to {args.out}")

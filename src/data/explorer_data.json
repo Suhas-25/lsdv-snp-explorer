@@ -1,7 +1,7 @@
 {
  "meta": {
   "reference": "NC_003027.1",
-  "generated": "2026-12-03",
+  "generated": "2026-12-07",
   "n_samples": 5,
   "n_mutations": 273,
   "types": [
@@ -60,7 +60,7 @@
     "ins": 12,
     "complex": 4
    },
-   "private_mutations": 7,
+   "unique_mutations": 7,
    "effects": {
     "synonymous_variant": 82,
     "frameshift_variant": 57,
@@ -94,7 +94,7 @@
     "ins": 9,
     "complex": 5
    },
-   "private_mutations": 5,
+   "unique_mutations": 5,
    "effects": {
     "synonymous_variant": 82,
     "frameshift_variant": 49,
@@ -128,7 +128,7 @@
     "ins": 1,
     "complex": 2
    },
-   "private_mutations": 15,
+   "unique_mutations": 15,
    "effects": {
     "synonymous_variant": 22,
     "frameshift_variant": 25,
@@ -162,7 +162,7 @@
     "ins": 11,
     "complex": 4
    },
-   "private_mutations": 7,
+   "unique_mutations": 7,
    "effects": {
     "synonymous_variant": 83,
     "frameshift_variant": 58,
@@ -196,7 +196,7 @@
     "ins": 9,
     "complex": 4
    },
-   "private_mutations": 1,
+   "unique_mutations": 1,
    "effects": {
     "synonymous_variant": 82,
     "frameshift_variant": 54,
